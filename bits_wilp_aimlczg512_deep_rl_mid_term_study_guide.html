@@ -1,0 +1,1502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>AIMLCZG512 — Deep Reinforcement Learning | Mid-Sem (EC-2) Master Study Guide &amp; PYQs</title>
+<style>
+  :root {
+    --bg: #f6f8fc;
+    --surface: #ffffff;
+    --surface-2: #f0f4fa;
+    --text: #162033;
+    --text-muted: #526079;
+    --border: #dde4f0;
+    --primary: #1d4ed8;
+    --primary-dark: #1e3a8a;
+    --primary-soft: #e8f0fe;
+    --accent: #d97706;
+    --accent-soft: #fef3c7;
+    --success: #0f766e;
+    --success-soft: #ccfbf1;
+    --danger: #b91c1c;
+    --danger-soft: #fee2e2;
+    --purple: #6d28d9;
+    --purple-soft: #ede9fe;
+    --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+    --radius: 14px;
+    --radius-sm: 10px;
+    --header-h: 64px;
+    --sidebar-w: 268px;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0b1120;
+    --surface: #111a2e;
+    --surface-2: #18233c;
+    --text: #e6edf8;
+    --text-muted: #98a7c2;
+    --border: #253454;
+    --primary: #60a5fa;
+    --primary-dark: #93c5fd;
+    --primary-soft: rgba(59, 130, 246, 0.16);
+    --accent: #fbbf24;
+    --accent-soft: rgba(245, 158, 11, 0.16);
+    --success: #2dd4bf;
+    --success-soft: rgba(20, 184, 166, 0.16);
+    --danger: #f87171;
+    --danger-soft: rgba(239, 68, 68, 0.16);
+    --purple: #a78bfa;
+    --purple-soft: rgba(139, 92, 246, 0.16);
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.62;
+    font-size: 15.5px;
+    padding-bottom: 76px;
+  }
+
+  /* Header */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    height: var(--header-h);
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 16px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  }
+  .menu-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    cursor: pointer;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .brand { display: flex; flex-direction: column; min-width: 0; }
+  .brand-title {
+    font-weight: 800;
+    font-size: 15px;
+    color: var(--primary-dark);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .brand-sub {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .search-wrap { flex: 1; max-width: 420px; margin-left: auto; position: relative; }
+  .search-input {
+    width: 100%;
+    height: 40px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    padding: 0 38px 0 36px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .search-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+  .search-icon {
+    position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+    color: var(--text-muted); font-size: 14px; pointer-events: none;
+  }
+  .clear-search {
+    position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+    border: none; background: transparent; color: var(--text-muted);
+    cursor: pointer; font-size: 16px; display: none; padding: 4px 6px;
+  }
+  .icon-btn {
+    width: 40px; height: 40px; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    cursor: pointer; font-size: 17px; display: inline-flex;
+    align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .icon-btn:hover, .menu-btn:hover { border-color: var(--primary); }
+
+  /* Mobile horizontal pill nav */
+  .mobile-pills {
+    display: flex; gap: 8px; overflow-x: auto; padding: 10px 14px;
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  }
+  .mobile-pills::-webkit-scrollbar { display: none; }
+  .pill {
+    flex: 0 0 auto; padding: 8px 14px; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    font-size: 13.5px; font-weight: 600; cursor: pointer; transition: all .15s; min-height: 38px;
+  }
+  .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  /* Layout */
+  .layout { display: flex; max-width: 1360px; margin: 0 auto; }
+
+  /* Sidebar */
+  .sidebar {
+    position: fixed; top: var(--header-h); left: 0; bottom: 0; width: var(--sidebar-w);
+    background: var(--surface); border-right: 1px solid var(--border);
+    padding: 16px 12px 90px; overflow-y: auto;
+    transform: translateX(-100%); transition: transform .22s ease; z-index: 95;
+  }
+  .sidebar.open { transform: translateX(0); }
+  .sidebar-backdrop {
+    display: none; position: fixed; inset: var(--header-h) 0 0 0;
+    background: rgba(2, 6, 23, 0.5); z-index: 90;
+  }
+  .sidebar-backdrop.show { display: block; }
+
+  .nav-group-title {
+    font-size: 11px; font-weight: 800; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--text-muted); padding: 12px 10px 6px;
+  }
+  .nav-item {
+    display: flex; align-items: center; justify-content: space-between;
+    width: 100%; text-align: left; padding: 10px 12px; border-radius: 10px;
+    border: none; background: transparent; color: var(--text);
+    font-size: 14px; font-weight: 600; cursor: pointer; margin-bottom: 3px;
+    transition: background .15s, color .15s;
+  }
+  .nav-item:hover { background: var(--surface-2); }
+  .nav-item.active { background: var(--primary-soft); color: var(--primary-dark); }
+  .nav-badge {
+    font-size: 11px; padding: 2px 7px; border-radius: 999px;
+    background: var(--surface-2); color: var(--text-muted); font-weight: 700;
+  }
+  .nav-item.active .nav-badge { background: var(--primary); color: #fff; }
+  .toc-sub { padding-left: 14px; margin-bottom: 8px; }
+  .toc-link {
+    display: block; padding: 5px 10px; font-size: 13px; color: var(--text-muted);
+    text-decoration: none; border-left: 2px solid var(--border);
+    transition: color .15s, border-color .15s;
+  }
+  .toc-link:hover { color: var(--primary); border-left-color: var(--primary); }
+
+  /* Main content */
+  .main { flex: 1; min-width: 0; padding: 20px 16px 40px; }
+
+  @media (min-width: 1024px) {
+    body { padding-bottom: 24px; }
+    .menu-btn, .mobile-pills, .bottom-bar, .sidebar-backdrop { display: none !important; }
+    .sidebar {
+      position: sticky; top: var(--header-h); height: calc(100vh - var(--header-h));
+      transform: none !important; flex-shrink: 0;
+    }
+    .main { padding: 28px 34px 56px; }
+  }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 58%, #0284c7 100%);
+    color: #fff; border-radius: 18px; padding: 24px 22px; margin-bottom: 22px;
+    box-shadow: var(--shadow);
+  }
+  .hero-tag {
+    display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: .06em;
+    text-transform: uppercase; background: rgba(255,255,255,.18);
+    padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;
+  }
+  .hero h1 { margin: 0 0 8px; font-size: clamp(21px, 3.2vw, 30px); line-height: 1.22; }
+  .hero p { margin: 0; opacity: .92; font-size: 14.5px; max-width: 820px; }
+  .stat-row {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 10px; margin-top: 18px;
+  }
+  .stat-card {
+    background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.2);
+    border-radius: 12px; padding: 11px 13px;
+  }
+  .stat-num { font-size: 20px; font-weight: 800; line-height: 1.15; }
+  .stat-lbl { font-size: 12px; opacity: .88; }
+
+  /* Sections & Cards */
+  .section { display: none; }
+  .section.active { display: block; animation: fadeIn .18s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 20px; margin-bottom: 18px; box-shadow: var(--shadow);
+  }
+  .card h2 {
+    margin: 0 0 12px; font-size: clamp(18px, 2.4vw, 22px); color: var(--primary-dark);
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+  .card h3 { margin: 18px 0 8px; font-size: 16.5px; color: var(--text); }
+  .card h4 { margin: 14px 0 6px; font-size: 15px; color: var(--primary-dark); }
+  .card p { margin: 0 0 10px; }
+  .card ul, .card ol { margin: 0 0 12px; padding-left: 20px; }
+  .card li { margin-bottom: 6px; }
+
+  /* Grids */
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin: 12px 0; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 12px 0; }
+  .mini-card {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); padding: 14px;
+  }
+  .mini-card strong.title { display: block; color: var(--primary-dark); margin-bottom: 5px; font-size: 14.5px; }
+
+  /* Callouts */
+  .callout {
+    border-radius: var(--radius-sm); padding: 13px 15px; margin: 12px 0;
+    border-left: 4px solid var(--primary); background: var(--primary-soft); font-size: 14.5px;
+  }
+  .callout.warn { border-left-color: var(--accent); background: var(--accent-soft); }
+  .callout.tip { border-left-color: var(--success); background: var(--success-soft); }
+  .callout.danger { border-left-color: var(--danger); background: var(--danger-soft); }
+  .callout-title {
+    font-weight: 800; display: block; margin-bottom: 4px;
+    font-size: 13.5px; text-transform: uppercase; letter-spacing: .04em;
+  }
+
+  /* Tables */
+  .table-wrap {
+    width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;
+    border: 1px solid var(--border); border-radius: var(--radius-sm); margin: 12px 0;
+  }
+  table { width: 100%; border-collapse: collapse; min-width: 520px; font-size: 14px; }
+  th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+  th { background: var(--surface-2); font-weight: 700; color: var(--primary-dark); }
+  tr:last-child td { border-bottom: none; }
+
+  /* Formulas & Tags */
+  .formula-box {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-left: 4px solid var(--purple); border-radius: var(--radius-sm);
+    padding: 11px 14px; font-family: var(--font-mono); font-size: 13.6px;
+    margin: 10px 0; overflow-x: auto; line-height: 1.58;
+  }
+  .tag {
+    display: inline-block; font-size: 11.5px; font-weight: 700; padding: 3px 9px;
+    border-radius: 999px; background: var(--primary-soft); color: var(--primary-dark);
+  }
+  .tag.num { background: var(--purple-soft); color: var(--purple); }
+  .tag.ec2s1 { background: #dbeafe; color: #1e40af; }
+  .tag.ec2s2 { background: #fef3c7; color: #92400e; }
+  .tag.ec3 { background: #ccfbf1; color: #115e59; }
+  .tag.bonus { background: #fce7f3; color: #9d174d; }
+  [data-theme="dark"] .tag.ec2s1 { background: rgba(59,130,246,.22); color: #93c5fd; }
+  [data-theme="dark"] .tag.ec2s2 { background: rgba(245,158,11,.22); color: #fcd34d; }
+  [data-theme="dark"] .tag.ec3 { background: rgba(20,184,166,.22); color: #5eead4; }
+  [data-theme="dark"] .tag.bonus { background: rgba(236,72,153,.22); color: #f9a8d4; }
+
+  /* Visual Diagrams */
+  .svg-wrap {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); padding: 14px; margin: 12px 0; text-align: center; overflow-x: auto;
+  }
+  .stack-viz { display: flex; flex-direction: column; gap: 6px; margin: 12px 0; }
+  .stack-layer {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 11px 15px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--surface-2); flex-wrap: wrap;
+  }
+  .stack-num { font-weight: 800; color: var(--primary-dark); min-width: 155px; }
+  .spectrum-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin: 12px 0; }
+  .spec-step {
+    padding: 12px; border-radius: 10px; background: var(--surface-2);
+    border-top: 4px solid var(--primary); font-size: 13.5px;
+  }
+
+  /* Toolbar & Buttons */
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 16px; }
+  .btn {
+    padding: 9px 14px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text); font-size: 13.5px;
+    font-weight: 600; cursor: pointer; min-height: 40px; transition: all .15s;
+  }
+  .btn:hover { border-color: var(--primary); }
+  .btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .btn.active-filter { background: var(--primary-soft); color: var(--primary-dark); border-color: var(--primary); }
+
+  /* QA Accordions */
+  .qa-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); margin-bottom: 14px; overflow: hidden; box-shadow: var(--shadow);
+  }
+  .qa-card.mastered { border-color: var(--success); }
+  .qa-head { padding: 15px 16px; display: flex; gap: 12px; align-items: flex-start; cursor: pointer; user-select: none; }
+  .qa-head:hover { background: var(--surface-2); }
+  .qa-meta { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; align-items: center; }
+  .qa-q { font-weight: 700; font-size: 15px; color: var(--text); margin: 0; }
+  .qa-body { padding: 0 16px 16px; border-top: 1px dashed var(--border); display: block; }
+  .qa-card.collapsed .qa-body { display: none; }
+  .qa-toggle {
+    margin-left: auto; font-size: 13px; font-weight: 700; color: var(--primary);
+    flex-shrink: 0; padding: 4px 8px; border-radius: 8px; background: var(--primary-soft);
+  }
+  .master-check {
+    display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px;
+    font-weight: 600; color: var(--text-muted); margin-top: 10px; cursor: pointer;
+  }
+  .master-check input { width: 17px; height: 17px; accent-color: var(--success); cursor: pointer; }
+
+  /* Quiz */
+  .quiz-q { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; margin-bottom: 14px; }
+  .quiz-opt {
+    display: flex; align-items: flex-start; gap: 10px; width: 100%; text-align: left;
+    padding: 11px 13px; margin: 7px 0; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--surface-2); color: var(--text); font-size: 14.5px; cursor: pointer;
+    min-height: 44px; transition: all .15s;
+  }
+  .quiz-opt:hover:not(:disabled) { border-color: var(--primary); }
+  .quiz-opt.correct { background: var(--success-soft); border-color: var(--success); font-weight: 700; }
+  .quiz-opt.wrong { background: var(--danger-soft); border-color: var(--danger); }
+  .quiz-exp { margin-top: 10px; padding: 10px 13px; border-radius: 9px; background: var(--primary-soft); font-size: 13.8px; display: none; }
+  .quiz-exp.show { display: block; }
+
+  /* Search Banner */
+  .search-banner {
+    display: none; background: var(--accent-soft); border: 1px solid var(--accent);
+    border-radius: var(--radius-sm); padding: 12px 15px; margin-bottom: 16px;
+    font-size: 14px; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+  }
+  .search-banner.show { display: flex; }
+
+  /* Calc Inputs */
+  .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; margin-top: 8px; }
+  .calc-field { display: flex; flex-direction: column; gap: 3px; font-size: 12px; font-weight: 700; color: var(--text-muted); }
+  .calc-field input {
+    padding: 6px 8px; border-radius: 6px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text); font-size: 13.5px; width: 100%;
+  }
+
+  /* Mobile Bottom Bar */
+  .bottom-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; height: 62px;
+    background: var(--surface); border-top: 1px solid var(--border);
+    display: flex; justify-content: space-around; align-items: center;
+    z-index: 98; padding-bottom: env(safe-area-inset-bottom);
+  }
+  .bottom-btn {
+    border: none; background: transparent; color: var(--text-muted); font-size: 11px;
+    font-weight: 700; display: flex; flex-direction: column; align-items: center;
+    gap: 2px; cursor: pointer; padding: 6px 10px; min-width: 58px;
+  }
+  .bottom-btn span.ico { font-size: 18px; line-height: 1.1; }
+  .bottom-btn.active { color: var(--primary); }
+
+  /* Progress Bar */
+  .progress-track { height: 10px; background: var(--surface-2); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); margin: 8px 0; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--success)); width: 0%; transition: width .25s ease; }
+
+  @media print {
+    .topbar, .sidebar, .mobile-pills, .bottom-bar, .toolbar, .search-banner { display: none !important; }
+    .section { display: block !important; page-break-before: auto; }
+    .qa-card.collapsed .qa-body { display: block !important; }
+    body { background: #fff; color: #000; padding: 0; }
+    .card, .qa-card { box-shadow: none; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+  <div class="brand">
+    <div class="brand-title">AIMLCZG512 · Deep Reinforcement Learning</div>
+    <div class="brand-sub">BITS Pilani WILP · Mid-Sem (EC-2) Master Guide &amp; PYQs</div>
+  </div>
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="search" id="searchInput" class="search-input" placeholder="Search UCB, c*, Bellman, Async VI, WIS, PYQs..." aria-label="Search study guide" />
+    <button class="clear-search" id="clearSearch" aria-label="Clear search">✕</button>
+  </div>
+  <button class="icon-btn" id="themeBtn" title="Toggle Dark/Light mode" aria-label="Toggle theme">🌙</button>
+</header>
+
+<nav class="mobile-pills" id="mobilePills" aria-label="Module Navigation">
+  <button class="pill active" data-tab="overview">Overview</button>
+  <button class="pill" data-tab="m1">M1: Foundations</button>
+  <button class="pill" data-tab="m2">M2: Bandits</button>
+  <button class="pill" data-tab="m3">M3: MDPs</button>
+  <button class="pill" data-tab="m4">M4: Dynamic Prog</button>
+  <button class="pill" data-tab="m5">M5: Monte Carlo</button>
+  <button class="pill" data-tab="pyqs">PYQ Bank (17)</button>
+  <button class="pill" data-tab="quiz">Quiz (15)</button>
+  <button class="pill" data-tab="formulas">Formulas</button>
+</nav>
+
+<div class="sidebar-backdrop" id="backdrop"></div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="Sidebar Navigation">
+    <div class="nav-group-title">Study Modules</div>
+    <button class="nav-item active" data-tab="overview"><span>🧭 Overview &amp; Blueprint</span></button>
+
+    <button class="nav-item" data-tab="m1"><span>🌱 M1: RL &amp; Returns</span><span class="nav-badge">TB 1</span></button>
+    <div class="toc-sub">
+      <a class="toc-link" href="#m1-loop" data-jump="m1">Agent-Env Loop</a>
+      <a class="toc-link" href="#m1-compare" data-jump="m1">Bandit vs Contextual vs MDP</a>
+      <a class="toc-link" href="#m1-returns" data-jump="m1">Returns Gₜ &amp; γ Sensitivity</a>
+    </div>
+
+    <button class="nav-item" data-tab="m2"><span>🎰 M2: Bandits</span><span class="nav-badge">TB 2</span></button>
+    <div class="toc-sub">
+      <a class="toc-link" href="#m2-inc" data-jump="m2">Incremental &amp; ε-Greedy</a>
+      <a class="toc-link" href="#m2-classify" data-jump="m2">Definitely Random Protocol</a>
+      <a class="toc-link" href="#m2-ucb" data-jump="m2">UCB &amp; Critical Value c*</a>
+      <a class="toc-link" href="#m2-nonstat" data-jump="m2">Non-Stationary &amp; Contextual</a>
+    </div>
+
+    <button class="nav-item" data-tab="m3"><span>🕸️ M3: MDPs &amp; Bellman</span><span class="nav-badge">TB 3</span></button>
+    <div class="toc-sub">
+      <a class="toc-link" href="#m3-tuple" data-jump="m3">5-Tuple &amp; Hospital Triage</a>
+      <a class="toc-link" href="#m3-bellman" data-jump="m3">Bellman Exp, Opt &amp; Recursion</a>
+    </div>
+
+    <button class="nav-item" data-tab="m4"><span>⚡ M4: Dynamic Prog.</span><span class="nav-badge">TB 4</span></button>
+    <div class="toc-sub">
+      <a class="toc-link" href="#m4-pe" data-jump="m4">Policy Eval &amp; Improvement</a>
+      <a class="toc-link" href="#m4-vi" data-jump="m4">Sync vs In-Place Async VI</a>
+      <a class="toc-link" href="#m4-pivsvi" data-jump="m4">PI vs VI &amp; γ Sensitivity</a>
+    </div>
+
+    <button class="nav-item" data-tab="m5"><span>🎲 M5: Monte Carlo</span><span class="nav-badge">TB 5</span></button>
+    <div class="toc-sub">
+      <a class="toc-link" href="#m5-fvev" data-jump="m5">First-Visit vs Every-Visit</a>
+      <a class="toc-link" href="#m5-off" data-jump="m5">Off-Policy IS (OIS vs WIS)</a>
+      <a class="toc-link" href="#m5-dp" data-jump="m5">MC vs DP Limitations</a>
+    </div>
+
+    <div class="nav-group-title">Exam Prep Tools</div>
+    <button class="nav-item" data-tab="pyqs"><span>✅ Official PYQ Bank</span><span class="nav-badge">17</span></button>
+    <button class="nav-item" data-tab="quiz"><span>🧠 Practice MCQ Quiz</span><span class="nav-badge">15</span></button>
+    <button class="nav-item" data-tab="formulas"><span>📐 Formulas &amp; Calcs</span><span class="nav-badge">4</span></button>
+
+    <div style="margin-top:16px;padding:12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border);">
+      <div style="font-size:12px;font-weight:700;color:var(--text-muted);display:flex;justify-content:space-between;">
+        <span>PYQs Mastered</span>
+        <span id="sidebarProgressTxt">0 / 17</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="sidebarProgressBar"></div></div>
+      <button class="btn" style="width:100%;margin-top:6px;font-size:12.5px;min-height:34px;padding:6px;" onclick="window.print()">🖨️ Print / Save PDF</button>
+    </div>
+  </aside>
+
+  <main class="main" id="mainContent">
+
+    <div class="search-banner" id="searchBanner">
+      <span id="searchCount">Showing matches</span>
+      <button class="btn" style="min-height:32px;padding:4px 10px;" id="resetSearchBtn">Show All Sections</button>
+    </div>
+
+    <!-- ==================== OVERVIEW ==================== -->
+    <section class="section active" id="sec-overview">
+      <div class="hero">
+        <span class="hero-tag">BITS Pilani WILP · AIMLCZG512 Mid-Semester (EC-2) Master Guide</span>
+        <h1>Deep Reinforcement Learning — Complete Notes &amp; PYQ Bank</h1>
+        <p>100% offline-ready, zero-dependency revision guide built from Sutton &amp; Barto (Ch. 1–5) and all 4 BITS Pilani WILP previous year question papers (EC-2 Set 1, EC-2 Set 2, EC-3 Set 1 &amp; Set 2 Mid-Sem scope).</p>
+        <div class="stat-row">
+          <div class="stat-card"><div class="stat-num">5 Modules</div><div class="stat-lbl">Chapters 1–5 Complete</div></div>
+          <div class="stat-card"><div class="stat-num">17 PYQs</div><div class="stat-lbl">Fully Verified Solutions</div></div>
+          <div class="stat-card"><div class="stat-num">15 MCQs</div><div class="stat-lbl">Interactive Self-Grading</div></div>
+          <div class="stat-card"><div class="stat-num" id="heroProgress">0%</div><div class="stat-lbl">Mastery Progress</div></div>
+        </div>
+      </div>
+
+      <div class="callout danger">
+        <span class="callout-title">Official BITS WILP Rubric Warning (Straight from PYQ Papers!)</span>
+        <strong>1.</strong> <em>"Assumptions made if any, should be stated clearly at the beginning of your answer."</em> (e.g., tie-breaking rule, UCB time index t, 1-sweep vs converged Policy Evaluation).<br/>
+        <strong>2.</strong> <em>"For all reasoning/justification type questions, vague answers will be penalized. Answers/Justifications must be articulated w.r.t the given use case only."</em>
+      </div>
+
+      <div class="card">
+        <h2>🎯 EC-2 Mid-Semester Exam Blueprint &amp; PYQ Pattern Analysis</h2>
+        <p><strong>Exam Structure:</strong> <strong>5 Questions × 6 Marks = 30 Marks</strong> (30% weightage, 2 Hours). Every paper follows a remarkably consistent slot pattern:</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Slot</th><th>Core Topic</th><th>EC-2 Set 1 (6M)</th><th>EC-2 Set 2 (6M)</th><th>EC-3 Set 1 &amp; 2 Mid-Sem Scope</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Q1</strong></td>
+                <td><strong>Multi-Armed Bandits</strong></td>
+                <td>Food delivery (7 sessions): Inc. Q, UCB (c=2), ε-greedy (ε=0.3)</td>
+                <td>E-learning (8 sessions): Inc. Q, ε-greedy, <strong>Definitely Random</strong>, Non-stationary</td>
+                <td>Clinical trial UCB + <strong>c* critical value</strong> + Contextual; Ad-tech <strong>Definitely Random</strong> + G₀</td>
+              </tr>
+              <tr>
+                <td><strong>Q2</strong></td>
+                <td><strong>MDP / Policy Eval</strong></td>
+                <td>Hospital Triage MDP formulation, Bellman V*, reward sensitivity</td>
+                <td>2-state Machine (G/W) Iterative Policy Evaluation (V₁, V₂)</td>
+                <td>Server Cluster <strong>In-Place Async VI</strong> + γ=0.2 flip; Smart Thermostat 1-round PE + PI</td>
+              </tr>
+              <tr>
+                <td><strong>Q3</strong></td>
+                <td><strong>Dynamic Programming</strong></td>
+                <td>3-state Recycling Robot 1-iter Sync VI + γ→0.1 effect</td>
+                <td>2-state MDP 1-round PE &amp; PI + when PI beats VI</td>
+                <td>PI vs VI 4-dimension comparison &amp; large state-space structural condition</td>
+              </tr>
+              <tr>
+                <td><strong>Q4</strong></td>
+                <td><strong>Monte Carlo</strong></td>
+                <td>Self-driving car FV-MC &amp; EV-MC (γ=0.8) + why DP fails</td>
+                <td>News rec FV-MC (γ=0.9) + ε-soft update + MC vs DP limits</td>
+                <td>Off-Policy MC <strong>Importance Sampling (OIS vs WIS)</strong> + <strong>Zero-weight episode</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Q5</strong></td>
+                <td><strong>Returns &amp; Theory</strong></td>
+                <td>Episodic G₀…G₆, Drone Bandit vs MDP, PI vs VI comparison</td>
+                <td>Clinical trial Bandit vs MDP, Infinite G₀ &amp; G₁, Recursive Qπ</td>
+                <td>Discount factor γ weight sensitivity on delayed rewards</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🗺️ Syllabus Map (Modules 1–5)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Module</th><th>High-Yield Topics &amp; New PYQ Additions</th><th>Jump</th></tr></thead>
+            <tbody>
+              <tr><td><strong>M1: Foundations &amp; Returns</strong></td><td>Agent-Env loop, Bandit vs Contextual Bandit vs Full MDP, Episodic &amp; Infinite Geometric Returns Gₜ, γ sensitivity.</td><td><button class="btn" onclick="switchTab('m1')">Study M1</button></td></tr>
+              <tr><td><strong>M2: Multi-Armed Bandits</strong></td><td>Incremental Q, ε-greedy probs, <strong>Definitely Random vs Possibly Greedy</strong>, UCB + <strong>Critical Value c*</strong>, Non-stationary α, Contextual Bandits.</td><td><button class="btn" onclick="switchTab('m2')">Study M2</button></td></tr>
+              <tr><td><strong>M3: MDPs &amp; Bellman</strong></td><td>5-tuple formulation, Hospital Triage walkthrough, Bellman Expectation &amp; Optimality, Recursive Qπ(s,a) &amp; role of recursion.</td><td><button class="btn" onclick="switchTab('m3')">Study M3</button></td></tr>
+              <tr><td><strong>M4: Dynamic Programming</strong></td><td>Iterative PE, Policy Improvement, PI vs VI (4 dimensions), <strong>Sync vs In-Place Async VI</strong>, γ-sensitivity flip.</td><td><button class="btn" onclick="switchTab('m4')">Study M4</button></td></tr>
+              <tr><td><strong>M5: Monte Carlo</strong></td><td>First-Visit vs Every-Visit MC, ε-soft control, Off-Policy IS (Coverage, OIS vs WIS, <strong>Zero-Weight Episodes</strong>), MC vs DP.</td><td><button class="btn" onclick="switchTab('m5')">Study M5</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODULE 1 ==================== -->
+    <section class="section" id="sec-m1">
+      <div class="card" id="m1-loop">
+        <h2>🌱 Module 1: RL Foundations, Taxonomy &amp; Returns</h2>
+        <p><strong>Reinforcement Learning (RL)</strong> is goal-directed learning from direct interaction. Feedback is <strong>evaluative</strong> (scores the action taken) rather than <strong>instructive</strong> (Supervised Learning's correct label), and rewards can be <strong>delayed</strong>.</p>
+        <div class="svg-wrap">
+          <svg width="480" height="145" viewBox="0 0 480 145" style="max-width:100%;">
+            <defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1d4ed8"/></marker></defs>
+            <rect x="175" y="10" width="130" height="42" rx="10" fill="#e8f0fe" stroke="#1d4ed8" stroke-width="2"/>
+            <text x="240" y="36" text-anchor="middle" font-weight="800" fill="#1e3a8a" font-size="14">Agent (Policy π)</text>
+            <rect x="175" y="92" width="130" height="42" rx="10" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/>
+            <text x="240" y="118" text-anchor="middle" font-weight="800" fill="#0f766e" font-size="14">Environment</text>
+            <path d="M 305 31 L 415 31 L 415 113 L 309 113" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arr)"/>
+            <text x="425" y="76" font-weight="700" fill="#1d4ed8" font-size="13">Action Aₜ</text>
+            <path d="M 175 113 L 65 113 L 65 31 L 171 31" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arr)"/>
+            <text x="8" y="64" font-weight="700" fill="#0f766e" font-size="13">State Sₜ₊₁</text>
+            <text x="8" y="84" font-weight="700" fill="#d97706" font-size="13">Reward Rₜ₊₁</text>
+          </svg>
+        </div>
+        <div class="grid-3">
+          <div class="mini-card"><strong class="title">Model-Based vs Model-Free</strong>Model-based uses known P(s',r|s,a) (Dynamic Programming); Model-free learns purely from sampled experience (Monte Carlo, TD).</div>
+          <div class="mini-card"><strong class="title">Value vs Policy vs Actor-Critic</strong>Value-based learns V/Q and derives π; Policy-based optimizes π directly; Actor-Critic learns both.</div>
+          <div class="mini-card"><strong class="title">On-Policy vs Off-Policy</strong>On-policy evaluates &amp; improves the same policy used to generate data; Off-policy learns target π from behaviour b.</div>
+        </div>
+      </div>
+
+      <div class="card" id="m1-compare">
+        <h2>⚖️ Bandit vs. Contextual Bandit vs. Full MDP (PYQ Favorite!)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Framework</th><th>State / Context?</th><th>Action Affects Next State?</th><th>Official PYQ Use Case</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Multi-Armed Bandit</strong></td><td>No (single situation)</td><td><strong>No</strong> (independent trials)</td><td><strong>Clinical trial (EC2-S2-Q5a):</strong> random dosage assignment, independent patient outcomes, no history used.</td></tr>
+              <tr><td><strong>Contextual Bandit</strong></td><td>Yes (context xₜ)</td><td><strong>No</strong> (next patient independent)</td><td><strong>Clinical trial w/ features (EC3-S1-Q1d):</strong> records age, baseline pain &amp; history before picking treatment.</td></tr>
+              <tr><td><strong>Full RL (MDP)</strong></td><td>Yes (state Sₜ)</td><td><strong>Yes</strong> (sequential transitions)</td><td><strong>Autonomous drone on moving ship (EC2-S1-Q5b):</strong> thrust/tilt changes position &amp; delayed landing reward.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" id="m1-returns">
+        <h2>📈 Returns Gₜ &amp; Discount Factor γ Sensitivity</h2>
+        <div class="formula-box">Episodic Backward Recursion:  G_T = 0,   G_t = R_{t+1} + γ · G_{t+1}
+Infinite Constant Reward R:   G_t = R / (1 − γ)   (for 0 ≤ γ &lt; 1)
+Hybrid (R₁ then infinite R):  G₁ = R / (1 − γ),   G₀ = R₁ + γ · G₁</div>
+        <div class="callout tip">
+          <span class="callout-title">Exam Worked Example: γ Sensitivity (EC3-S2-Q1d)</span>
+          For 4 rewards <code>1, 1, 0, 1</code>: at <strong>γ = 0.8</strong>, 4th click has weight <code>0.8³ = 0.512</code> (<code>G₀ = 2.312</code>). At <strong>γ = 0.5</strong>, 4th click weight drops 4× to <code>0.5³ = 0.125</code> (<code>G₀ = 1.625</code>). Lower γ makes the agent <strong>myopic</strong> (prioritizes immediate reward over delayed reward).
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODULE 2 ==================== -->
+    <section class="section" id="sec-m2">
+      <div class="card" id="m2-inc">
+        <h2>🎰 Module 2: Multi-Armed Bandits</h2>
+        <h3>Incremental Sample-Average Update &amp; ε-Greedy Probabilities</h3>
+        <div class="formula-box">Incremental Sample Average:  Q_{n+1} = Q_n + (1 / n) · [R_n − Q_n]
+ε-Greedy (unique greedy):    P(greedy) = (1 − ε) + (ε / k),   P(non-greedy) = ε / k</div>
+        <div class="callout warn">
+          <span class="callout-title">Always State Tie-Breaking Assumption!</span>
+          If two arms tie for max Q, state explicitly: <em>"Assuming ties are broken uniformly at random (or choosing the first arm in order)."</em> For a unique greedy arm, the greedy arm also receives <code>ε/k</code> from the random exploration branch!
+        </div>
+      </div>
+
+      <div class="card" id="m2-classify">
+        <h2>🔍 EXAM-CRITICAL: "Definitely Random" vs. "Possibly Greedy"</h2>
+        <p>Tested in both <strong>EC2-S2-Q1(b)</strong> and <strong>EC3-S2-Q1(b)</strong>. Follow this exact 3-step protocol:</p>
+        <div class="spectrum-bar">
+          <div class="spec-step"><strong>Step 1: Compute Prior Q</strong><br/>Use ONLY steps strictly <em>before</em> step t (steps 1 … t−1).</div>
+          <div class="spec-step"><strong>Step 2: Find Greedy Set Gₜ</strong><br/>List all arms tied for <code>max Q_{t-1}(a)</code> (at t=1, all Q=0 so all arms are tied).</div>
+          <div class="spec-step" style="border-top-color:var(--danger);"><strong>Step 3: Classify Aₜ</strong><br/><code>Aₜ ∉ Gₜ</code> ⇒ <strong>Definitely Random</strong>.<br/><code>Aₜ ∈ Gₜ</code> ⇒ <strong>Possibly Greedy</strong> (or Possibly Random, since random choice can also pick a greedy arm with prob ε/k).</div>
+        </div>
+      </div>
+
+      <div class="card" id="m2-ucb">
+        <h2>📊 Upper Confidence Bound (UCB) &amp; Critical Value c*</h2>
+        <div class="formula-box">UCB Selection:   A_t = argmax_a [ Q_t(a) + c · √(ln(t) / N_t(a)) ]
+Critical c*:     Q(a₁) + c*·√(ln t / N(a₁)) = Q(a₂) + c*·√(ln t / N(a₂))
+                 ⇒  c* = [ Q(a₁) − Q(a₂) ] / [ √(ln t / N(a₂)) − √(ln t / N(a₁)) ]</div>
+        <ul>
+          <li><strong>BITS WILP Time Index Convention:</strong> Use <code>t = next decision step</code> (e.g., after 7 sessions use <code>t = 8</code>; after 12 patients use <code>t = 13</code>). Always state your assumption!</li>
+          <li><strong>Direction Around c* (EC3-S1-Q1b):</strong> If arm <code>a₁</code> has higher Q but more visits (smaller bonus), and <code>a₂</code> has lower Q but fewer visits (larger bonus):
+            <ul>
+              <li>When <strong>c &gt; c*</strong>: uncertainty bonus dominates ⇒ <strong>less-visited arm (a₂)</strong> is preferred.</li>
+              <li>When <strong>c &lt; c*</strong>: exploitation dominates ⇒ <strong>higher-Q arm (a₁)</strong> is preferred.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card" id="m2-nonstat">
+        <h2>🌊 Non-Stationary Bandits, Optimistic Init &amp; Contextual Bandits</h2>
+        <ul>
+          <li><strong>Why Sample-Average Fails in Non-Stationary Environments:</strong> Step-size <code>1/n → 0</code> gives equal weight to stale historical rewards and cannot adapt when true rewards drift (e.g., weekly student preference changes, ad fatigue, shifting patient demographics).</li>
+          <li><strong>Constant Step-Size Update (Exponential Recency-Weighted Average):</strong></li>
+        </ul>
+        <div class="formula-box">Q_{n+1} = Q_n + α · [R_n − Q_n]  =  (1−α)ⁿ Q₁ + Σ_{i=1..n} α(1−α)^{n−i} R_i    (0 &lt; α ≤ 1)</div>
+        <ul>
+          <li><strong>Optimistic Initial Values:</strong> High <code>Q₁(a)</code> forces early exploration in stationary tasks via "disappointment", but fails in non-stationary tasks because exploration stops once estimates drop.</li>
+          <li><strong>Contextual Bandits (EC3-S1-Q1d):</strong> Agent observes context <code>xₜ</code> (e.g., patient age, baseline pain, prior medication) before choosing an action. A single scalar <code>Qₜ(a)</code> per arm is insufficient because optimal treatment depends on the patient; learner must estimate <code>Q(x, a)</code> or policy <code>π(a|x)</code>. Still differs from a full MDP because today's treatment does not transition to the next patient's context.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ==================== MODULE 3 ==================== -->
+    <section class="section" id="sec-m3">
+      <div class="card" id="m3-tuple">
+        <h2>🕸️ Module 3: Finite MDPs &amp; Formulation Walkthrough</h2>
+        <p>A Finite MDP is defined by the 5-tuple <strong>(S, A, P, R, γ)</strong> satisfying the <strong>Markov Property</strong>: <code>P(S_{t+1}, R_{t+1} | S_t, A_t)</code> depends only on the current state and action, not prior history.</p>
+        <h3>Hospital Triage MDP Walkthrough (EC2-S1-Q2)</h3>
+        <div class="svg-wrap">
+          <svg width="520" height="145" viewBox="0 0 520 145" style="max-width:100%;">
+            <defs><marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1e3a8a"/></marker></defs>
+            <circle cx="60" cy="72" r="28" fill="#e8f0fe" stroke="#1d4ed8" stroke-width="2"/>
+            <text x="60" y="76" text-anchor="middle" font-weight="800" font-size="12" fill="#1e3a8a">S₀ Triage</text>
+            <circle cx="240" cy="40" r="26" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+            <text x="240" y="44" text-anchor="middle" font-weight="800" font-size="12" fill="#92400e">S_A Admit</text>
+            <rect x="405" y="10" width="102" height="32" rx="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/>
+            <text x="456" y="30" text-anchor="middle" font-weight="700" font-size="11.5" fill="#0f766e">Recover (+10)</text>
+            <rect x="405" y="54" width="102" height="32" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+            <text x="456" y="74" text-anchor="middle" font-weight="700" font-size="11.5" fill="#b91c1c">Deteriorate (-5)</text>
+            <rect x="200" y="102" width="110" height="32" rx="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/>
+            <text x="255" y="122" text-anchor="middle" font-weight="700" font-size="11.5" fill="#0f766e">Discharge (+3)</text>
+            <line x1="87" y1="62" x2="212" y2="42" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arr2)"/>
+            <text x="145" y="42" font-size="11" font-weight="700" fill="#1d4ed8">Admit (p=1)</text>
+            <line x1="85" y1="86" x2="196" y2="114" stroke="#0f766e" stroke-width="2" marker-end="url(#arr2)"/>
+            <text x="112" y="116" font-size="11" font-weight="700" fill="#0f766e">Obs: 0.6, +3</text>
+            <path d="M 86 78 Q 165 88 216 56" fill="none" stroke="#d97706" stroke-width="1.8" stroke-dasharray="4 2" marker-end="url(#arr2)"/>
+            <text x="132" y="83" font-size="10.5" font-weight="700" fill="#92400e">Obs: 0.4, +2</text>
+            <line x1="266" y1="34" x2="401" y2="26" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arr2)"/>
+            <text x="330" y="24" font-size="11" font-weight="700" fill="#0f766e">0.8</text>
+            <line x1="265" y1="48" x2="401" y2="68" stroke="#b91c1c" stroke-width="1.8" marker-end="url(#arr2)"/>
+            <text x="330" y="70" font-size="11" font-weight="700" fill="#b91c1c">0.2</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="card" id="m3-bellman">
+        <h2>📐 Bellman Expectation, Optimality &amp; Role of Recursion</h2>
+        <div class="formula-box">Bellman Expectation V_π(s) = Σ_a π(a|s) Σ_{s',r} P(s',r|s,a) [ r + γ · V_π(s') ]
+Recursive Q_π(s,a)         = Σ_{s',r} P(s',r|s,a) [ r + γ · Σ_{a'} π(a'|s') Q_π(s',a') ]
+Bellman Optimality V*(s)   = max_a Σ_{s',r} P(s',r|s,a) [ r + γ · V*(s') ]
+Bellman Optimality Q*(s,a) = Σ_{s',r} P(s',r|s,a) [ r + γ · max_{a'} Q*(s',a') ]</div>
+        <div class="callout tip">
+          <span class="callout-title">Role of Recursion in Q_π(s,a) (EC2-S2-Q5c)</span>
+          Recursion decomposes an infinite-horizon expected cumulative return into two parts: the <strong>immediate expected reward</strong> plus the <strong>discounted expected value of the next state-action pair</strong>. This self-consistent relationship eliminates the need to unroll infinite trajectories and directly enables iterative Dynamic Programming and TD bootstrapping.
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODULE 4 ==================== -->
+    <section class="section" id="sec-m4">
+      <div class="card" id="m4-pe">
+        <h2>⚡ Module 4: Dynamic Programming (PE, PI &amp; VI)</h2>
+        <h3>Iterative Policy Evaluation &amp; Policy Improvement</h3>
+        <div class="formula-box">Iterative Policy Evaluation:  V_{k+1}(s) = Σ_a π(a|s) Σ_{s',r} P(s',r|s,a) [ r + γ · V_k(s') ]
+Policy Improvement (Greedy):  π'(s) = argmax_a Σ_{s',r} P(s',r|s,a) [ r + γ · V_π(s') ]</div>
+        <p><strong>Policy Iteration</strong> alternates Policy Evaluation (computing V_π) and Policy Improvement (acting greedily w.r.t V_π) until <code>π' = π</code> (policy stable). <em>Exam Note:</em> PYQs often ask for <strong>"one round of iterative Policy Evaluation"</strong> (either from V₀=0 or from given non-zero V estimates) followed by one round of Policy Improvement—state your assumption clearly!</p>
+      </div>
+
+      <div class="card" id="m4-vi">
+        <h2>🔄 Synchronous vs. In-Place Asynchronous Value Iteration</h2>
+        <div class="formula-box">Value Iteration Backup:  V(s) ← max_a Σ_{s',r} P(s',r|s,a) [ r + γ · V(s') ]</div>
+        <div class="callout danger">
+          <span class="callout-title">CRITICAL PYQ TRAP: Synchronous vs. In-Place Asynchronous VI!</span>
+          <strong>Synchronous VI (2 arrays):</strong> Every state in sweep k+1 uses ONLY old values <code>V_k(s')</code> from the previous sweep.<br/>
+          <strong>In-Place Asynchronous VI (1 array — EC3-S1-Q2b):</strong> Updates <code>V(s)</code> immediately in the specified order (e.g., H → M → L). When computing <code>V(M)</code>, you MUST plug in the <strong>freshly updated V(H)</strong>; when computing <code>V(L)</code>, plug in the <strong>freshly updated V(M)</strong>!
+        </div>
+      </div>
+
+      <div class="card" id="m4-pivsvi">
+        <h2>⚖️ Policy Iteration vs. Value Iteration (4-Dimension PYQ Comparison)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Dimension</th><th>Policy Iteration (PI)</th><th>Value Iteration (VI)</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Policy Evaluation Effort</strong></td><td>Full (or multi-sweep) evaluation to converge V_π per outer iteration.</td><td>Truncated to <strong>1 sweep</strong> per iteration.</td></tr>
+              <tr><td><strong>Use of <code>max</code> Operator</strong></td><td>Used only in the separate Policy Improvement step.</td><td>Built directly into every Bellman optimality backup.</td></tr>
+              <tr><td><strong>Stopping Criterion</strong></td><td>Policy stability: <code>π_{k+1}(s) = π_k(s)</code> for all s.</td><td>Value convergence: <code>max_s |V_{k+1}(s) − V_k(s)| &lt; θ</code>.</td></tr>
+              <tr><td><strong>Policy Stabilizes Early</strong></td><td><strong>Stops immediately</strong> once policy stops changing!</td><td>Keeps running extra sweeps until V converges within θ.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="grid-2">
+          <div class="mini-card"><strong class="title">When PI Converges Faster</strong>Small-to-moderate state spaces where exact/fast evaluation is cheap and the optimal policy stabilizes in very few outer iterations (e.g., 2–5 iterations).</div>
+          <div class="mini-card"><strong class="title">When VI Is Preferable</strong>Very large state spaces where running full Policy Evaluation inside every outer loop is prohibitively expensive; cheap single sweeps of VI make faster early progress.</div>
+        </div>
+        <p><strong>γ-Sensitivity (EC3-S1-Q2c):</strong> Lowering γ (e.g., 0.9 → 0.2) drastically shrinks the weight on future next-state value <code>γ·V(s')</code>, flipping the greedy policy toward actions with higher immediate reward.</p>
+      </div>
+    </section>
+
+    <!-- ==================== MODULE 5 ==================== -->
+    <section class="section" id="sec-m5">
+      <div class="card" id="m5-fvev">
+        <h2>🎲 Module 5: Monte Carlo Methods</h2>
+        <p>Monte Carlo (MC) is <strong>model-free</strong> and learns from <strong>complete episodic returns</strong> (no bootstrapping). Compute returns backward: <code>G_t = R_{t+1} + γ·G_{t+1}</code>.</p>
+        <ul>
+          <li><strong>First-Visit MC:</strong> Averages returns following only the <strong>first</strong> occurrence of state s in each episode (unbiased, i.i.d. samples).</li>
+          <li><strong>Every-Visit MC:</strong> Averages returns following <strong>every</strong> occurrence of state s in each episode (slightly biased for finite samples, lower variance, also converges to V_π).</li>
+          <li><strong>On-Policy ε-Soft Improvement (EC2-S2-Q4b):</strong> Guarantees exploration without Exploring Starts. Greedy action gets <code>1 − ε + ε/|A|</code>; every non-greedy action gets <code>ε/|A|</code>.</li>
+        </ul>
+      </div>
+
+      <div class="card" id="m5-off">
+        <h2>🔀 Off-Policy MC &amp; Importance Sampling (OIS vs. WIS)</h2>
+        <p>Evaluates target policy <strong>π</strong> using episodes generated by behaviour policy <strong>b</strong>.</p>
+        <div class="formula-box">Coverage Condition:  π(a|s) &gt; 0  ⇒  b(a|s) &gt; 0   (for all s, a)
+IS Ratio:            ρ_{t:T-1} = Π_{k=t..T-1} [ π(A_k|S_k) / b(A_k|S_k) ]
+Ordinary IS (OIS):   V_OIS(s) = (1 / N) · Σ (ρ_i · G_i)      [Unbiased, unbounded variance]
+Weighted IS (WIS):   V_WIS(s) = [ Σ (ρ_i · G_i) ] / [ Σ ρ_i ] [Biased, bounded low variance]</div>
+        <div class="callout danger">
+          <span class="callout-title">CRITICAL PYQ TRAP: Zero-Weight Episodes (EC3-S2-Q3a,b)</span>
+          If target policy <code>π</code> is deterministic and never takes an action observed under <code>b</code>, that episode gets <strong>ρ = 0</strong>. <strong>OIS</strong> still includes it in the denominator <code>N</code> (dragging the estimate toward 0), whereas <strong>WIS</strong> excludes it from <code>Σ ρ_i</code> (effectively ignoring it so the estimate stays within the true return range!).
+        </div>
+      </div>
+
+      <div class="card" id="m5-dp">
+        <h2>⚖️ Limitations: Monte Carlo vs. Dynamic Programming</h2>
+        <div class="grid-2">
+          <div class="mini-card">
+            <strong class="title">2 Key Limits of First-Visit MC vs. DP (EC2-S2-Q4c)</strong>
+            <ol>
+              <li><strong>Episodic Only:</strong> Must wait until episode termination to compute G_t (cannot handle continuing tasks).</li>
+              <li><strong>High Variance / Slow Convergence:</strong> Estimates depend on full stochastic trajectories rather than exact expected backups, requiring many episodes.</li>
+            </ol>
+          </div>
+          <div class="mini-card">
+            <strong class="title">Why DP Fails in Self-Driving Cars (EC2-S1-Q4c)</strong>
+            <p>DP requires a complete, exact transition model <code>P(s',r|s,a)</code> which is unavailable for unpredictable real-world traffic/sensors, and suffers from the <strong>curse of dimensionality</strong> over continuous/massive state spaces.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PYQ BANK ==================== -->
+    <section class="section" id="sec-pyqs">
+      <div class="card" style="padding:16px 18px;">
+        <h2 style="margin-bottom:8px;">✅ Official BITS WILP PYQ Bank (17 Verified Solutions)</h2>
+        <p style="font-size:14px;color:var(--text-muted);margin-bottom:12px;">Covers <strong>all 4 uploaded papers</strong> (EC-2 Set 1, EC-2 Set 2, EC-3 Set 1 &amp; Set 2 Mid-Sem scope) + 1 Bonus Sync vs Async VI synthesis. Toggle Self-Test Mode to practice actively.</p>
+        <div class="toolbar" id="qFilters">
+          <button class="btn active-filter" data-filter="ALL">All (17)</button>
+          <button class="btn" data-filter="EC2S1">EC-2 Set 1 (5)</button>
+          <button class="btn" data-filter="EC2S2">EC-2 Set 2 (5)</button>
+          <button class="btn" data-filter="EC3">EC-3 Mid-Sem (6)</button>
+          <button class="btn" data-filter="NUM">Numericals Only</button>
+          <button class="btn primary" id="toggleAllBtn">🙈 Self-Test Mode (Hide All)</button>
+        </div>
+      </div>
+      <div id="questionsContainer"></div>
+    </section>
+
+    <!-- ==================== INTERACTIVE QUIZ ==================== -->
+    <section class="section" id="sec-quiz">
+      <div class="card">
+        <h2>🧠 Practice MCQ Quiz (15 High-Yield Questions)</h2>
+        <p>Tests every Mid-Sem concept and PYQ exam trap. Tap an option for instant grading and explanation.</p>
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:8px;">
+          <div style="font-weight:800;font-size:16px;color:var(--primary-dark);">Score: <span id="quizScore">0</span> / <span id="quizAnswered">0</span> answered (15 total)</div>
+          <button class="btn" id="resetQuizBtn">↺ Reset Quiz</button>
+        </div>
+      </div>
+      <div id="quizContainer"></div>
+    </section>
+
+    <!-- ==================== FORMULAS & CALCULATORS ==================== -->
+    <section class="section" id="sec-formulas">
+      <div class="card">
+        <h2>📐 Master Formula &amp; Exam-Trap Reference Sheet</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Topic</th><th>Formula</th><th>Exam Trap to Avoid</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Episodic Return</strong></td><td><code>G_T = 0; G_t = R_{t+1} + γ·G_{t+1}</code></td><td>Compute strictly <strong>backward</strong> from T to 0.</td></tr>
+              <tr><td><strong>Infinite Return</strong></td><td><code>G_t = R / (1 − γ)</code></td><td>Hybrid: compute <code>G₁ = R/(1−γ)</code> first, then <code>G₀ = R₁ + γG₁</code>.</td></tr>
+              <tr><td><strong>Incremental Q</strong></td><td><code>Q_{n+1} = Q_n + (1/n)(R_n − Q_n)</code></td><td><code>n</code> is the count of <strong>that specific arm</strong>, not total step t.</td></tr>
+              <tr><td><strong>Constant-α Update</strong></td><td><code>Q_{n+1} = Q_n + α(R_n − Q_n)</code></td><td>Required for non-stationary drift; weights recent rewards exponentially.</td></tr>
+              <tr><td><strong>ε-Greedy Probs</strong></td><td><code>P(g) = 1−ε + ε/k; P(ng) = ε/k</code></td><td>Don't forget the <code>+ ε/k</code> on the greedy arm!</td></tr>
+              <tr><td><strong>UCB Score</strong></td><td><code>Q_t(a) + c·√(ln(t) / N_t(a))</code></td><td>Use natural log <code>ln</code> (not log₁₀) &amp; state <code>t</code> convention.</td></tr>
+              <tr><td><strong>UCB Critical c*</strong></td><td><code>(Q₁−Q₂) / (√(ln t/N₂) − √(ln t/N₁))</code></td><td>Above c* ⇒ less-visited arm wins; below c* ⇒ higher-Q arm wins.</td></tr>
+              <tr><td><strong>Bellman Exp V_π</strong></td><td><code>Σ_a π(a|s) Σ_{s',r} P[r + γV_π(s')]</code></td><td>Averages over both policy π and transition dynamics P.</td></tr>
+              <tr><td><strong>Bellman Opt V*</strong></td><td><code>max_a Σ_{s',r} P[r + γV*(s')]</code></td><td>Uses <code>max_a</code> instead of policy average.</td></tr>
+              <tr><td><strong>Sync vs Async VI</strong></td><td><code>V_{k+1} uses V_k</code> vs <code>in-place V</code></td><td>In-place Async VI immediately uses updated values from earlier states in the same sweep!</td></tr>
+              <tr><td><strong>ε-Soft MC Policy</strong></td><td><code>π(a*) = 1−ε + ε/|A|; others = ε/|A|</code></td><td>Ensure probabilities sum to 1.0.</td></tr>
+              <tr><td><strong>Coverage Condition</strong></td><td><code>π(a|s) &gt; 0 ⇒ b(a|s) &gt; 0</code></td><td>Required so IS ratio <code>π/b</code> never divides by zero.</td></tr>
+              <tr><td><strong>IS Ratio</strong></td><td><code>ρ_{t:T-1} = Π π(A_k|S_k) / b(A_k|S_k)</code></td><td>Environment dynamics P cancel out completely!</td></tr>
+              <tr><td><strong>OIS vs WIS</strong></td><td><code>OIS = ΣρG / N; WIS = ΣρG / Σρ</code></td><td>Zero-weight episodes drag OIS down via N, but are ignored by WIS.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🧮 4 Live Interactive Calculators (Verify Your Exam Arithmetic)</h2>
+        <div class="grid-2">
+          <!-- Calc 1: Bandit UCB & c* -->
+          <div class="mini-card">
+            <strong class="title">1. Bandit UCB, Critical c* &amp; ε-Greedy</strong>
+            <div class="calc-grid">
+              <label class="calc-field">Q₁<input type="number" step="0.1" id="c1q1" value="0.6"></label>
+              <label class="calc-field">N₁<input type="number" id="c1n1" value="4"></label>
+              <label class="calc-field">Q₂<input type="number" step="0.1" id="c1q2" value="0.3"></label>
+              <label class="calc-field">N₂<input type="number" id="c1n2" value="2"></label>
+              <label class="calc-field">Step t<input type="number" id="c1t" value="13"></label>
+              <label class="calc-field">c<input type="number" step="0.1" id="c1c" value="1.0"></label>
+              <label class="calc-field">ε<input type="number" step="0.05" id="c1e" value="0.2"></label>
+              <label class="calc-field">Arms k<input type="number" id="c1k" value="3"></label>
+            </div>
+            <div id="c1Out" class="formula-box" style="margin-top:8px;"></div>
+          </div>
+
+          <!-- Calc 2: Returns G_t -->
+          <div class="mini-card">
+            <strong class="title">2. Episodic Return Gₜ &amp; Infinite Geometric Tail</strong>
+            <div class="calc-grid">
+              <label class="calc-field" style="grid-column:span 2;">Rewards (comma-sep)<input type="text" id="c2r" value="3, -1, 5, 2, 4, 1"></label>
+              <label class="calc-field">γ<input type="number" step="0.05" id="c2g" value="0.8"></label>
+              <label class="calc-field">Hybrid R₁<input type="number" id="c2r1" value="4"></label>
+              <label class="calc-field">Inf Tail R<input type="number" id="c2rc" value="3"></label>
+              <label class="calc-field">Hybrid γ<input type="number" step="0.05" id="c2gh" value="0.7"></label>
+            </div>
+            <div id="c2Out" class="formula-box" style="margin-top:8px;"></div>
+          </div>
+
+          <!-- Calc 3: Bellman & γ Sensitivity -->
+          <div class="mini-card">
+            <strong class="title">3. One-Step Bellman Backup &amp; γ-Sensitivity</strong>
+            <div class="calc-grid">
+              <label class="calc-field">p₁<input type="number" step="0.1" id="c3p1" value="0.6"></label>
+              <label class="calc-field">r₁<input type="number" id="c3r1" value="3"></label>
+              <label class="calc-field">V(s'₁)<input type="number" id="c3v1" value="4"></label>
+              <label class="calc-field">r₂ (p₂=1-p₁)<input type="number" id="c3r2" value="3"></label>
+              <label class="calc-field">V(s'₂)<input type="number" id="c3v2" value="0"></label>
+              <label class="calc-field">γ₁ vs γ₂<input type="text" id="c3g" value="0.9, 0.2"></label>
+            </div>
+            <div id="c3Out" class="formula-box" style="margin-top:8px;"></div>
+          </div>
+
+          <!-- Calc 4: Off-Policy MC IS -->
+          <div class="mini-card">
+            <strong class="title">4. Off-Policy MC Importance Sampling (OIS vs WIS)</strong>
+            <div style="display:flex;gap:6px;margin:6px 0;">
+              <button class="btn" style="min-height:28px;padding:3px 8px;font-size:12px;" onclick="presetIS(1)">EC3-S1 Preset</button>
+              <button class="btn" style="min-height:28px;padding:3px 8px;font-size:12px;" onclick="presetIS(2)">EC3-S2 (Zero-Wt)</button>
+            </div>
+            <div class="calc-grid">
+              <label class="calc-field">G₁<input type="number" step="0.1" id="c4g1" value="6.5"></label>
+              <label class="calc-field">ρ₁<input type="number" step="0.1" id="c4w1" value="2.1"></label>
+              <label class="calc-field">G₂<input type="number" step="0.1" id="c4g2" value="1.0"></label>
+              <label class="calc-field">ρ₂<input type="number" step="0.1" id="c4w2" value="0.6"></label>
+            </div>
+            <div id="c4Out" class="formula-box" style="margin-top:8px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<nav class="bottom-bar" aria-label="Quick Mobile Navigation">
+  <button class="bottom-btn active" data-tab="overview"><span class="ico">🧭</span>Home</button>
+  <button class="bottom-btn" data-tab="m1"><span class="ico">📚</span>Notes</button>
+  <button class="bottom-btn" data-tab="pyqs"><span class="ico">✅</span>PYQs</button>
+  <button class="bottom-btn" data-tab="quiz"><span class="ico">🧠</span>Quiz</button>
+  <button class="bottom-btn" data-tab="formulas"><span class="ico">📐</span>Formulas</button>
+</nav>
+
+<script>
+// ================= DATA: 17 VERIFIED PYQ SOLUTIONS =================
+const QUESTIONS = [
+  {
+    id: "EC2-S1-Q1", group: "EC2S1", num: true, marks: "6M",
+    title: "Food-Delivery Bandit: Incremental Q, UCB (c=2) & ε-Greedy (ε=0.3)",
+    prompt: "3 restaurants (R1, R2, R3), 7 sessions: (1:R1,1), (2:R2,0), (3:R3,1), (4:R1,1), (5:R2,1), (6:R3,0), (7:R2,1). (a) Incremental Q after 7 sessions. (b) UCB with c=2 at session 8. (c) ε-greedy (ε=0.3) probabilities at session 8.",
+    answer: `<p><em>Assumption:</em> All Q₀=0; UCB uses next step t = 8 (ln 8 ≈ 2.0794).</p>
+    <div class="formula-box">(a) Incremental Updates:
+S1 (R1,1): N1=1, Q(R1) = 0 + (1/1)(1−0) = 1.000
+S2 (R2,0): N2=1, Q(R2) = 0 + (1/1)(0−0) = 0.000
+S3 (R3,1): N3=1, Q(R3) = 0 + (1/1)(1−0) = 1.000
+S4 (R1,1): N1=2, Q(R1) = 1 + (1/2)(1−1) = 1.000
+S5 (R2,1): N2=2, Q(R2) = 0 + (1/2)(1−0) = 0.500
+S6 (R3,0): N3=2, Q(R3) = 1 + (1/2)(0−1) = 0.500
+S7 (R2,1): N2=3, Q(R2) = 0.5 + (1/3)(1−0.5) = 2/3 ≈ 0.6667
+
+(b) UCB (c=2, t=8, ln 8 = 2.0794):
+UCB(R1) = 1.0000 + 2·√(2.0794/2) = 1.0000 + 2.0393 = 3.0393  ★ Winner
+UCB(R2) = 0.6667 + 2·√(2.0794/3) = 0.6667 + 1.6651 = 2.3318
+UCB(R3) = 0.5000 + 2·√(2.0794/2) = 0.5000 + 2.0393 = 2.5393
+(Note: Using t=7 yields R1=2.974, R2=2.279, R3=2.474 → same winner R1.)
+
+(c) ε-Greedy (ε=0.3, k=3; greedy = R1):
+P(R1) = (1 − 0.3) + 0.3/3 = 0.80
+P(R2) = 0.3/3 = 0.10,   P(R3) = 0.3/3 = 0.10</div>`
+  },
+  {
+    id: "EC2-S1-Q2", group: "EC2S1", num: true, marks: "6M",
+    title: "Hospital Triage MDP: Formulation, Bellman V* & Reward Sensitivity",
+    prompt: "Triage agent chooses Admit or Observe (30 min). Admit: Recover (0.8, +10) or Deteriorate (0.2, -5). Observe: Discharge (0.6, +3) or Admit (0.4, +2). (a) Define MDP. (b) Bellman V* (γ=0.9). (c) Impact if deterioration reward changes -5 → 0.",
+    answer: `<p><strong>(a) MDP 5-Tuple:</strong> States S = {S₀ (Triage), S_A (Admitted), Recover, Deteriorate, Discharge (last 3 terminal, V=0)}. Actions A(S₀) = {Admit, Observe}; A(S_A) = {Treat}. γ = 0.9.</p>
+    <div class="formula-box">(b) Bellman Optimality Equations (γ = 0.9):
+V*(S_A) = 0.8(10 + 0) + 0.2(−5 + 0) = 8.0 − 1.0 = 7.00
+Q*(S₀, Admit)   = 7.00
+Q*(S₀, Observe) = 0.6(3 + 0) + 0.4(2 + 0.9 · V*(S_A))
+                = 1.8 + 0.4(2 + 6.3) = 1.8 + 3.32 = 5.12
+V*(S₀) = max(7.00, 5.12) = 7.00  ⇒  Optimal Policy: Admit immediately.
+
+(c) Deterioration reward −5 → 0:
+V*(S_A) = 0.8(10) + 0.2(0) = 8.00
+Q*(S₀, Admit) = 8.00;   Q*(S₀, Observe) = 1.8 + 0.4(2 + 0.9·8) = 5.48</div>
+    <p><strong>Behaviour Impact:</strong> Removing the deterioration penalty increases the value of admission more directly (+1.00) than observation (+0.36), reinforcing an even stronger preference to immediately admit patients.</p>`
+  },
+  {
+    id: "EC2-S1-Q3", group: "EC2S1", num: true, marks: "6M",
+    title: "3-State Recycling Robot: 1-Iter Synchronous VI & γ→0.1 Effect",
+    prompt: "States {H, M, L}, Actions {Search, Wait}, V₀=0, γ=0.9. H: Search→(0.7 H:+3, 0.3 M:-2), Wait→(1 H:+1). M: Search→(0.4 H:+2, 0.6 L:-2), Wait→(1 M:0). L: Search→(0.3 H:+4, 0.7 L:-3), Wait→(1 L:-1). (a) 1-iter Sync VI. (b) Policy & γ=0.1 effect.",
+    answer: `<div class="formula-box">(a) Iteration 1 Synchronous VI (V₀ = 0, γ = 0.9):
+H: Q(H,Search) = 0.7(3) + 0.3(−2) = +1.50;  Q(H,Wait) = +1.00  ⇒ V₁(H) = +1.50 (Search)
+M: Q(M,Search) = 0.4(2) + 0.6(−2) = −0.40;  Q(M,Wait) =  0.00  ⇒ V₁(M) =  0.00 (Wait)
+L: Q(L,Search) = 0.3(4) + 0.7(−3) = −0.90;  Q(L,Wait) = −1.00  ⇒ V₁(L) = −0.90 (Search)</div>
+    <p><strong>(b) Optimal Policy after Iter 1:</strong> π₁(H)=Search, π₁(M)=Wait, π₁(L)=Search.<br/>
+    <strong>If γ reduced to 0.1:</strong> At iteration 1, because V₀=0, future terms vanish so V₁ and π₁ are unchanged. Across multi-step convergence (k≥2), γ=0.1 makes the robot heavily <strong>myopic</strong>—discounting future high-battery rewards in H, reducing the incentive to take risky Search actions in M/L solely to reach H.</p>`
+  },
+  {
+    id: "EC2-S1-Q4", group: "EC2S1", num: true, marks: "6M",
+    title: "Self-Driving Car MC: First-Visit vs Every-Visit (γ=0.8) & DP Failure",
+    prompt: "E1: S1,A1,-10, S2,A2,-20, S1,A3,-30, T. E2: S1,A2,-15, S2,A1,-25, T. E3: S1,A3,-5, S2,A2,-10, S1,A1,-20, S2,A3,-30, T. Compute V(S1), V(S2) via (a) First-Visit MC, (b) Every-Visit MC. (c) Why DP is unsuitable (≤2 sentences).",
+    answer: `<div class="formula-box">Backward Returns (γ = 0.8):
+E1: G₂(S1)=-30;  G₁(S2)=-20+0.8(-30)=-44;   G₀(S1)=-10+0.8(-44)=-45.2
+E2: G₁(S2)=-25;  G₀(S1)=-15+0.8(-25)=-35
+E3: G₃(S2)=-30;  G₂(S1)=-20+0.8(-30)=-44;   G₁(S2)=-10+0.8(-44)=-45.2;  G₀(S1)=-5+0.8(-45.2)=-41.16
+
+(a) First-Visit MC:
+V(S1) = (−45.2 − 35 − 41.16) / 3 = −121.36 / 3 = −40.453
+V(S2) = (−44 − 25 − 45.2) / 3    = −114.20 / 3 = −38.067
+
+(b) Every-Visit MC:
+V(S1) = (−45.2 − 30 − 35 − 41.16 − 44) / 5 = −195.36 / 5 = −39.072
+V(S2) = (−44 − 25 − 45.2 − 30) / 4         = −144.20 / 4 = −36.050</div>
+    <p><strong>(c) DP Non-Suitability:</strong> Dynamic Programming requires an exact, complete transition model P(s',r|s,a), which is impossible to obtain for unpredictable real-world traffic, pedestrians, and noisy sensor dynamics. Furthermore, autonomous driving involves vast continuous state spaces where DP's full-width state sweeps suffer from the curse of dimensionality.</p>`
+  },
+  {
+    id: "EC2-S1-Q5", group: "EC2S1", num: true, marks: "6M",
+    title: "Episodic Returns G₀…G₆, Drone Bandit vs MDP & PI vs VI",
+    prompt: "(a) γ=0.8, T=6: R1=3, R2=-1, R3=5, R4=2, R5=4, R6=1. Compute G₀…G₆. (b) Autonomous drone landing on moving ship: Bandit or MDP? (c) Compare PI vs VI on convergence speed & cost/iteration.",
+    answer: `<div class="formula-box">(a) Backward Returns (γ = 0.8):
+G₆ = 0
+G₅ = 1
+G₄ = 4 + 0.8(1)      = 4.80
+G₃ = 2 + 0.8(4.8)    = 5.84
+G₂ = 5 + 0.8(5.84)   = 9.672
+G₁ = −1 + 0.8(9.672) = 6.7376
+G₀ = 3 + 0.8(6.7376) = 8.39008</div>
+    <p><strong>(b) Drone Landing:</strong> (i) <strong>NOT a Multi-Armed Bandit</strong> because drone actions (thrust/tilt) directly change its future physical state (altitude, relative velocity to the moving ship) and yield delayed landing rewards. (ii) <strong>Model-Free RL on an MDP</strong> is appropriate because transitions are sequential and the ship's stochastic motion dynamics are unknown.</p>
+    <p><strong>(c) PI vs VI:</strong> <em>Convergence speed:</em> PI converges in fewer outer iterations because each iteration fully evaluates and improves the policy until stability. <em>Cost/iteration:</em> VI is cheaper per iteration because it performs only a single Bellman optimality sweep instead of full policy evaluation.</p>`
+  },
+  {
+    id: "EC2-S2-Q1", group: "EC2S2", num: true, marks: "6M",
+    title: "E-Learning Bandit: Incremental Q, Definitely Random Steps & Non-Stationary",
+    prompt: "Strategies V, Q, T over 8 sessions: (1:V,1),(2:Q,0),(3:T,1),(4:V,1),(5:Q,1),(6:T,1),(7:V,0),(8:Q,1). (a) Inc Q. (b) ε=0.2 probs at step 9; classify steps 1, 2, 5. (c) Why sample-avg fails on weekly drift + alternative rule.",
+    answer: `<div class="formula-box">(a) Final Q after 8 steps:
+Q(V): S1→1, S4→1, S7→ 1 + (1/3)(0−1) = 2/3 ≈ 0.6667
+Q(Q): S2→0, S5→0.5, S8→ 0.5 + (1/3)(1−0.5) = 2/3 ≈ 0.6667
+Q(T): S3→1, S6→1 = 1.0000
+
+(b) Step 9 ε-greedy (ε=0.2, k=3; greedy = T):
+P(T) = 0.8 + 0.2/3 = 0.8667;   P(V) = P(Q) = 0.0667
+• Step 1 (V): Prior Q=(0,0,0), all tied greedy ⇒ Possibly Random / Possibly Greedy.
+• Step 2 (Q): Prior Q=(1,0,0), greedy={V}, chose Q ⇒ DEFINITELY RANDOM.
+• Step 5 (Q): Prior Q=(1,0,1), greedy={V,T}, chose Q ⇒ DEFINITELY RANDOM.</div>
+    <p><strong>(c) Non-Stationary Drift:</strong> Sample-average step-size <code>1/n → 0</code> weights old weeks equally to recent weeks, failing to track shifting student preferences. Use <strong>constant step-size α ∈ (0,1]</strong>: <code>Q_{n+1} = Q_n + α(R_n − Q_n)</code>, which exponentially weights recent sessions.</p>`
+  },
+  {
+    id: "EC2-S2-Q2", group: "EC2S2", num: true, marks: "6M",
+    title: "2-State Machine (Good/Worn): Iterative Policy Evaluation (V₁, V₂)",
+    prompt: "States G (r=3) and W (r=1). P(G|G)=0.8, P(W|G)=0.2, P(G|W)=0.5, P(W|W)=0.5. γ=0.9, V₀=0. (a) Bellman expectation equations. (b) V₁(G), V₁(W). (c) V₂(G), V₂(W).",
+    answer: `<div class="formula-box">(a) Iterative Policy Evaluation Equations:
+V_{k+1}(G) = 3 + 0.9 · [ 0.8·V_k(G) + 0.2·V_k(W) ]
+V_{k+1}(W) = 1 + 0.9 · [ 0.5·V_k(G) + 0.5·V_k(W) ]
+
+(b) V₁ (from V₀ = 0):
+V₁(G) = 3 + 0 = 3.00,   V₁(W) = 1 + 0 = 1.00
+
+(c) V₂ (from V₁):
+V₂(G) = 3 + 0.9 · [ 0.8(3) + 0.2(1) ] = 3 + 0.9(2.6) = 5.34
+V₂(W) = 1 + 0.9 · [ 0.5(3) + 0.5(1) ] = 1 + 0.9(2.0) = 2.80</div>`
+  },
+  {
+    id: "EC2-S2-Q3", group: "EC2S2", num: true, marks: "6M",
+    title: "2-State MDP Policy Iteration (1-Round PE & PI) & PI vs VI",
+    prompt: "S1,S2; A1,A2; γ=0.8. S1,A1→(0.5 S1:+4, 0.5 S2:+2); S1,A2→(1 S2:+6); S2,A1→(0.4 S1:+3, 0.6 S2:+1); S2,A2→(0.9 S1:+5, 0.1 S2:0). (a) From π₀=(A1,A1), V₀=0, do 1 round PE & 1 round PI. (b) When does PI converge faster than VI?",
+    answer: `<p><em>Assumption:</em> "One round of PE" = 1 synchronous sweep from V₀=0 (note: exact converged V^π₀ = (12.23, 10.84) gives the exact same improved policy π₁=(A2,A2)).</p>
+    <div class="formula-box">(a) 1-Sweep Policy Evaluation under π₀ = (A1, A1):
+V₁(S1) = 0.5(4) + 0.5(2) = 3.00
+V₁(S2) = 0.4(3) + 0.6(1) = 1.80
+
+Policy Improvement (using V₁):
+Q(S1, A1) = 0.5(4 + 0.8·3.0) + 0.5(2 + 0.8·1.8) = 3.20 + 1.72  = 4.92
+Q(S1, A2) = 1.0(6 + 0.8·1.8) = 7.44  ⇒ π₁(S1) = A2
+Q(S2, A1) = 0.4(3 + 0.8·3.0) + 0.6(1 + 0.8·1.8) = 2.16 + 1.464 = 3.624
+Q(S2, A2) = 0.9(5 + 0.8·3.0) + 0.1(0 + 0.8·1.8) = 6.66 + 0.144 = 6.804 ⇒ π₁(S2) = A2</div>
+    <p><strong>(b) When PI beats VI:</strong> In small-to-moderate state spaces with high discount factor γ (close to 1), where VI needs hundreds of slow sweeps to shrink <code>γ^k</code> error while PI's policy stabilizes in 2–4 outer iterations (e.g., a 10-state inventory control MDP with γ=0.99).</p>`
+  },
+  {
+    id: "EC2-S2-Q4", group: "EC2S2", num: true, marks: "6M",
+    title: "News Recommendation First-Visit MC, ε-Soft Update & Limitations",
+    prompt: "γ=0.9, states {T, R}. E1: T(+4)→R(+6)→T(+2)→R(+8)→Term. E2: R(+3)→T(+5)→T(+4)→Term. E3: T(+7)→R(+2)→R(+5)→Term. (a) First-Visit V(T), V(R). (b) ε-soft update (ε=0.2). (c) Two limitations of FV-MC vs DP.",
+    answer: `<div class="formula-box">(a) Backward Returns (γ = 0.9):
+E1: G₃(R)=8; G₂(T)=2+0.9(8)=9.2; G₁(R)=6+0.9(9.2)=14.28; G₀(T)=4+0.9(14.28)=16.852
+E2: G₂(T)=4; G₁(T)=5+0.9(4)=8.6; G₀(R)=3+0.9(8.6)=10.74
+E3: G₂(R)=5; G₁(R)=2+0.9(5)=6.5; G₀(T)=7+0.9(6.5)=12.85
+
+First-Visit Estimates:
+V(T) = (16.852 + 8.60 + 12.85) / 3 = 38.302 / 3 = 12.767
+V(R) = (14.28 + 10.74 + 6.50) / 3  = 31.520 / 3 = 10.507
+
+(b) ε-Soft Update (ε = 0.2, 2 choices; greedy = T since 12.767 > 10.507):
+π'(T) = (1 − 0.2) + 0.2/2 = 0.90;   π'(R) = 0.2/2 = 0.10</div>
+    <p><strong>(c) Two Limitations vs DP:</strong> (1) Requires complete terminating episodes (unsuitable for continuing tasks); (2) High sample variance from full trajectories, requiring many episodes to converge compared to DP's exact expected backups.</p>`
+  },
+  {
+    id: "EC2-S2-Q5", group: "EC2S2", num: true, marks: "6M",
+    title: "Clinical Trial (Bandit vs MDP), Infinite Return G₀/G₁ & Recursive Q_π",
+    prompt: "(a) Clinical trial assigns 3 dosages; independent outcomes, no history used—Bandit or MDP? (b) γ=0.7, R₁=4, R₂=R₃=…=3. Compute G₁, G₀. (c) Recursive Q_π(s,a) & role of recursion.",
+    answer: `<p><strong>(a) Multi-Armed Bandit:</strong> (1) No state transitions—one patient's dosage does not affect the next patient's state; (2) Immediate independent reward with no delayed sequential credit assignment.</p>
+    <div class="formula-box">(b) Infinite Geometric Return (γ = 0.7):
+G₁ = R₂ + γR₃ + γ²R₄ + … = 3 / (1 − 0.7) = 3 / 0.3 = 10.0
+G₀ = R₁ + γ · G₁ = 4 + 0.7(10.0) = 11.0
+
+(c) Recursive Q_π(s,a):
+Q_π(s,a) = Σ_{s',r} P(s',r|s,a) [ r + γ · Σ_{a'} π(a'|s') Q_π(s',a') ]</div>
+    <p><strong>Role of Recursion:</strong> Breaks an infinite-horizon sum into immediate expected reward + discounted next-step value, enabling iterative Dynamic Programming and bootstrapping without unrolling infinite trajectories.</p>`
+  },
+  {
+    id: "EC3-S1-Q1", group: "EC3", num: true, marks: "8M",
+    title: "Clinical Trial UCB, Critical Value c*, Constant-α & Contextual Bandits",
+    prompt: "t=13 (after 12 patients): T1(N=4, Q=0.6), T2(N=6, Q=0.5), T3(N=2, Q=0.3). (a) Why stationarity can mislead. (b) UCB (c=1) & solve for critical c* between T1 & T3. (c) T3 gets R=1: Sample-avg vs α=0.4. (d) Adding patient age/pain/history → Contextual Bandit.",
+    answer: `<p><strong>(a) Stationarity Risk:</strong> Patient demographics or disease severity entering the trial may shift over time (e.g., early volunteers milder than later severe referrals), making true treatment efficacy non-stationary.</p>
+    <div class="formula-box">(b) UCB (t=13, c=1, ln 13 = 2.56495):
+UCB(T1) = 0.6 + √(2.56495/4) = 0.6 + 0.8008 = 1.4008
+UCB(T2) = 0.5 + √(2.56495/6) = 0.5 + 0.6538 = 1.1538
+UCB(T3) = 0.3 + √(2.56495/2) = 0.3 + 1.1325 = 1.4325  ★ Recommended: T3
+
+Critical c* (T1 vs T3):
+0.6 + 0.80077·c* = 0.3 + 1.13246·c*  ⇒  0.3 = 0.33169·c*  ⇒  c* ≈ 0.9045
+• c &gt; 0.9045 ⇒ T3 preferred (less-visited arm's bonus dominates)
+• c &lt; 0.9045 ⇒ T1 preferred (higher Q estimate dominates)
+
+(c) T3 Update on R=1 (N becomes 3):
+• Sample-avg:   Q(T3) = 0.3 + (1/3)(1 − 0.3) = 0.5333
+• Const α=0.4:  Q(T3) = 0.3 + 0.4(1 − 0.3)   = 0.5800  (Trust α=0.4 if demographics shift)</div>
+    <p><strong>(d) Contextual Bandit:</strong> Patient age, baseline pain, and medication history form the <strong>context xₜ</strong>. A single scalar Qₜ(a) averages across all patients and cannot personalize; the learner must instead estimate <strong>Q(x, a)</strong> (context-dependent expected relief).</p>`
+  },
+  {
+    id: "EC3-S1-Q2", group: "EC3", num: true, marks: "8M",
+    title: "Server Cluster: In-Place Async VI (H→M→L) & γ=0.2 Action Flip",
+    prompt: "States {H,M,L}, Actions {Cl,Do}, γ=0.9, V=(0,4,8). H: Cl→(0.7H,0.3M,+5), Do→(1H,-1). M: Cl→(0.6M,0.4L,+3), Do→(1H,+1). L: Cl→(1L,-3), Do→(1M,+1). (a) VI backup. (b) 1 in-place Async VI sweep (H→M→L). (c) Recompute M at γ=0.2 (original V). (d) Why VI needs more sweeps than PI.",
+    answer: `<div class="formula-box">(b) In-Place Asynchronous VI (Order: H → M → L, γ = 0.9):
+1. State H (uses V(H)=8, V(M)=4):
+   Q(H,Cl) = 5 + 0.9(0.7·8 + 0.3·4) = 5 + 0.9(6.8) = 11.12  ★
+   Q(H,Do) = −1 + 0.9(8) = 6.20   ⇒  V(H) ← 11.12 (Greedy: Cl)
+
+2. State M (IMMEDIATELY uses new V(H)=11.12, old V(M)=4, V(L)=0):
+   Q(M,Cl) = 3 + 0.9(0.6·4 + 0.4·0) = 5.16
+   Q(M,Do) = 1 + 0.9(11.12) = 11.008 ★  ⇒  V(M) ← 11.008 (Greedy: Do)
+
+3. State L (IMMEDIATELY uses new V(M)=11.008, old V(L)=0):
+   Q(L,Cl) = −3 + 0.9(0) = −3.00
+   Q(L,Do) = 1 + 0.9(11.008) = 10.9072 ★ ⇒ V(L) ← 10.9072 (Greedy: Do)
+
+(c) γ = 0.2 Sensitivity at M (original V=(0,4,8)):
+   Q(M,Cl) = 3 + 0.2(0.6·4 + 0.4·0) = 3.48  ★
+   Q(M,Do) = 1 + 0.2(8) = 2.60  ⇒  Greedy FLIPS from Do to Cl!</div>
+    <p>Lowering γ shrinks the weight on reaching high-value state H, so M prefers Cl's higher immediate reward (+3 vs +1). <strong>(d)</strong> VI truncates evaluation to 1 sweep, so values propagate slowly; however, in massive state spaces where full PE per PI loop is too costly, VI is preferred.</p>`
+  },
+  {
+    id: "EC3-S1-Q3", group: "EC3", num: true, marks: "4M",
+    title: "Adaptive Practice Off-Policy MC: Coverage, OIS vs WIS & Variance",
+    prompt: "γ=0.9. S1: π=(0.7,0.3), b=(0.5,0.5). S2: π=(0.6,0.4), b=(0.4,0.6). E1:(S1,a1,2,S2,a1,5,St), E2:(S1,a2,1,St). (a) Why IS & coverage condition. (b) Compute ρ, G, OIS & WIS + variance comparison.",
+    answer: `<p><strong>(a)</strong> IS corrects for the distribution mismatch between behaviour policy b and target policy π. <strong>Coverage condition:</strong> <code>π(a|s) &gt; 0 ⇒ b(a|s) &gt; 0</code>.</p>
+    <div class="formula-box">(b) Episode Returns &amp; IS Ratios (γ = 0.9):
+E1: G₁ = 2 + 0.9(5) = 6.50;   ρ₁ = (0.7/0.5)·(0.6/0.4) = 1.4 × 1.5 = 2.10
+E2: G₂ = 1.00;                ρ₂ = (0.3/0.5) = 0.60
+
+OIS: V_OIS(S1) = (2.10·6.50 + 0.60·1.00) / 2 = (13.65 + 0.60) / 2 = 7.125
+WIS: V_WIS(S1) = 14.25 / (2.10 + 0.60) = 14.25 / 2.70 = 5.278</div>
+    <p><strong>Variance:</strong> OIS has much higher (potentially unbounded) variance because raw ratios ρ can exceed 1 and push estimates outside the true return range [1.0, 6.5]; WIS normalizes by Σρ, keeping variance bounded.</p>`
+  },
+  {
+    id: "EC3-S2-Q1", group: "EC3", num: true, marks: "8M",
+    title: "Ad-Tech Bandit: Definitely Random Steps, Drift & Return γ Comparison",
+    prompt: "St, Vd, Cr over 8 rounds: (1:St,1),(2:Vd,0),(3:Cr,1),(4:St,0),(5:Vd,1),(6:Cr,1),(7:St,1),(8:Vd,0). (a) Inc Q. (b) Classify steps 4, 6, 8. (c) Drift rule. (d) Return G₀ for (1,1,0,1) at γ=0.8 vs γ=0.5.",
+    answer: `<div class="formula-box">(a) Final Q: Q(St) = 2/3 ≈ 0.667,  Q(Vd) = 1/3 ≈ 0.333,  Q(Cr) = 1.000
+
+(b) Step Classifications:
+• Step 4 (St): Prior Q=(1, 0, 1), greedy={St, Cr} ⇒ Possibly Greedy.
+• Step 6 (Cr): Prior Q=(0.5, 0.5, 1.0), greedy={Cr} ⇒ Possibly Greedy.
+• Step 8 (Vd): Prior Q=(2/3, 0.5, 1.0), greedy={Cr} ⇒ DEFINITELY RANDOM.
+
+(c) Alternative Rule: Q_{n+1} = Q_n + α(R_n − Q_n) (constant α ∈ (0,1]).
+
+(d) Returns for clicks (1, 1, 0, 1):
+• γ = 0.8: G₀ = 1 + 0.8(1) + 0.64(0) + 0.512(1) = 2.312  (4th click wt = 0.512)
+• γ = 0.5: G₀ = 1 + 0.5(1) + 0.25(0) + 0.125(1) = 1.625  (4th click wt = 0.125)</div>`
+  },
+  {
+    id: "EC3-S2-Q2", group: "EC3", num: true, marks: "8M",
+    title: "Smart Thermostat MDP: 1-Round PE & PI from Non-Zero V=(0,4,8)",
+    prompt: "States {C,Wr,H}, Actions {Ht,Id}, γ=0.9, V=(0,4,8), π₀=(H:Ht, Wr:Ht, C:Id). (a) Compare PI vs VI (4 dims). (b) 1-round PE then PI; state where policy changes. (c) When PI takes fewer iterations.",
+    answer: `<div class="formula-box">(b)(i) 1-Round Policy Evaluation from V=(0, 4, 8) under π₀=(Ht, Ht, Id):
+V^π₀(H)  = 6 + 0.9(0.6·8 + 0.4·4) = 6 + 0.9(6.4)  = 11.76
+V^π₀(Wr) = 2 + 0.9(0.7·8 + 0.3·4) = 2 + 0.9(6.8)  = 8.12
+V^π₀(C)  = −1 + 0.9(0)                            = −1.00
+
+(b)(ii) Policy Improvement using updated V = (−1.00, 8.12, 11.76):
+H:  Q(H,Ht)  = 6 + 0.9(0.6·11.76 + 0.4·8.12) = 15.274 ★ vs Q(H,Id)  = 0.9(8.12) = 7.308 → Ht
+Wr: Q(Wr,Ht) = 2 + 0.9(0.7·11.76 + 0.3·8.12) = 11.601 ★ vs Q(Wr,Id) = 0.9(−1)   = −0.90 → Ht
+C:  Q(C,Ht)  = −2 + 0.9(8.12)                = 5.308  ★ vs Q(C,Id)  = −1+0.9(−1)= −1.90 → Ht!</div>
+    <p><strong>Policy Change:</strong> Policy changes at <strong>state C (Cold)</strong> from Idle (Id) to Heat (Ht). <strong>(a, c)</strong> See Module 4 table: PI stops immediately once policy stabilizes, taking far fewer outer iterations than VI in small/moderate MDPs with high γ.</p>`
+  },
+  {
+    id: "EC3-S2-Q3", group: "EC3", num: true, marks: "4M",
+    title: "Navigation Agent: Zero-Weight Episode in Off-Policy MC (OIS vs WIS)",
+    prompt: "γ=0.8. S1: π=(1,0), b=(0.5,0.5). S2: π=(0.4,0.6), b=(0.5,0.5). E1:(S1,a1,4,S2,a2,3,St), E2:(S1,a2,2,St). (a) Identify zero-weight episode. (b) Compute OIS & WIS and explain why they differ.",
+    answer: `<p><strong>(a) Zero-Weight Episode:</strong> <strong>E2</strong> takes action <code>a2</code> at S1 where <code>π(a2|S1) = 0</code>, so its IS weight is <code>ρ₂ = 0/0.5 = 0</code>. It contributes zero numerator weight to estimating V_π(S1).</p>
+    <div class="formula-box">(b) Returns &amp; Ratios (γ = 0.8):
+E1: G₁ = 4 + 0.8(3) = 6.40;   ρ₁ = (1.0/0.5)·(0.6/0.5) = 2.0 × 1.2 = 2.40
+E2: G₂ = 2.00;                ρ₂ = 0.00
+
+OIS: V_OIS(S1) = (2.40·6.40 + 0) / 2 = 15.36 / 2 = 7.68
+WIS: V_WIS(S1) = 15.36 / (2.40 + 0)  = 6.40</div>
+    <p><strong>Why They Differ:</strong> OIS divides by N=2 (counting the zero-weight episode in the denominator), whereas WIS divides by Σρ = 2.40 (ignoring the zero-weight episode completely, keeping the estimate equal to E1's return 6.40).</p>`
+  },
+  {
+    id: "BONUS-DP-1", group: "BONUS", num: true, marks: "6M",
+    title: "Synthesis: Synchronous vs In-Place Async VI on Server Cluster MDP",
+    prompt: "Using the Server Cluster MDP (EC3-S1-Q2, γ=0.9, V=(0,4,8)), compute 1 sweep of Synchronous VI and contrast the exact numbers against In-Place Asynchronous VI (H→M→L).",
+    answer: `<div class="formula-box">Synchronous VI (ALL states use old V=(0, 4, 8)):
+V_sync(H) = max(5 + 0.9·6.8, −1 + 0.9·8) = max(11.12, 6.20) = 11.12 (Cl)
+V_sync(M) = max(3 + 0.9·2.4,  1 + 0.9·8) = max(5.16, 8.20)  =  8.20 (Do)
+V_sync(L) = max(−3 + 0,       1 + 0.9·4) = max(−3.0, 4.60)  =  4.60 (Do)
+
+In-Place Async VI (H → M → L):
+V_async(H) = 11.12,  V_async(M) = 11.008 (+2.808 faster!),  V_async(L) = 10.9072 (+6.307 faster!)</div>
+    <p><strong>Exam Takeaway:</strong> Always read whether the prompt asks for <em>Synchronous</em> or <em>In-Place Asynchronous</em> VI—using the wrong one changes M and L dramatically!</p>`
+  }
+];
+
+// ================= DATA: 15 PRACTICE MCQs =================
+const QUIZ = [
+  { q: "In an ε-greedy bandit with k=4 arms and ε=0.20, what is the probability of selecting the unique greedy arm?", opts: ["0.80", "0.85", "0.20", "0.75"], ans: 1, exp: "P(greedy) = (1 − ε) + ε/k = 0.80 + 0.20/4 = 0.85." },
+  { q: "At step t=5, prior Q-values are Q(A)=0.8, Q(B)=0.8, Q(C)=0.2. The agent selects arm B. How is step 5 classified?", opts: ["Definitely Random", "Possibly Greedy (or Possibly Random)", "Definitely Greedy", "Invalid step"], ans: 1, exp: "B is in the tied greedy set {A, B}, so it could have been chosen greedily OR randomly via ε/k." },
+  { q: "In UCB, arm T1 has higher Q but more visits than T3, with critical value c* = 0.90. Which arm is selected when c = 1.5?", opts: ["T1 (higher Q)", "T3 (fewer visits / larger bonus)", "Random tie-break", "Neither"], ans: 1, exp: "For c > c*, the uncertainty bonus dominates, favoring the less-visited arm T3." },
+  { q: "A clinical trial records each patient's age and pain score before choosing a drug; patient outcomes are independent. This is a:", opts: ["Stationary k-armed bandit", "Contextual bandit", "Full MDP", "Dynamic Programming problem"], ans: 1, exp: "Context x_t informs action selection, but actions do not affect the next patient's context." },
+  { q: "Given γ=0.7, R₁=4, and R₂=R₃=…=3 forever, what is G₀?", opts: ["10.0", "11.0", "14.0", "7.0"], ans: 1, exp: "G₁ = 3/(1−0.7) = 10.0; G₀ = 4 + 0.7(10.0) = 11.0." },
+  { q: "Why does sample-average updating (α_n = 1/n) fail in non-stationary bandits?", opts: ["It diverges to infinity", "Step-size shrinks to 0, giving equal weight to stale rewards", "It requires a transition model", "It cannot handle binary rewards"], ans: 1, exp: "Use constant step-size α ∈ (0,1] for exponential recency weighting." },
+  { q: "In In-Place Asynchronous Value Iteration (order H → M → L), computing V(M) uses:", opts: ["Old V(H) from previous sweep", "Freshly updated V(H) from current sweep", "Zero for all states", "Random sampled returns"], ans: 1, exp: "In-place (1-array) VI immediately overwrites V(s) so subsequent states in the same sweep use updated values." },
+  { q: "Lowering discount factor γ from 0.9 to 0.2 generally makes an MDP agent:", opts: ["More far-sighted", "More myopic (favoring immediate reward)", "Unable to converge", "Model-free"], ans: 1, exp: "Lower γ shrinks γ·V(s'), putting greater relative weight on immediate reward." },
+  { q: "Which stopping criterion is used by Policy Iteration?", opts: ["max |V_{k+1} − V_k| < θ", "Policy stability: π_{k+1}(s) = π_k(s) for all s", "Episode termination", "N_eff > 10"], ans: 1, exp: "PI stops immediately when the greedy policy stops changing." },
+  { q: "Which statement correctly compares First-Visit MC and Every-Visit MC?", opts: ["Only First-Visit converges", "First-Visit averages only the first visit per episode; Every-Visit averages all visits", "Every-Visit requires a model P", "First-Visit uses bootstrapping"], ans: 1, exp: "Both are model-free, non-bootstrapping, and converge to V_π." },
+  { q: "In an ε-soft policy with 2 actions and ε=0.2, what is the probability of the greedy action?", opts: ["0.80", "0.90", "0.85", "1.00"], ans: 1, exp: "π(a*) = 1 − 0.2 + 0.2/2 = 0.90." },
+  { q: "What is the Coverage (Support) Condition for Off-Policy Importance Sampling?", opts: ["b(a|s) > 0 ⇒ π(a|s) > 0", "π(a|s) > 0 ⇒ b(a|s) > 0", "π(a|s) = b(a|s)", "γ < 0.5"], ans: 1, exp: "Every action taken by target π must have non-zero probability under behaviour b." },
+  { q: "In Off-Policy MC, an episode gets importance weight ρ=0. How do OIS and WIS treat it?", opts: ["Both ignore it", "OIS still counts it in denominator N; WIS excludes it via Σρ", "WIS divides by zero", "OIS sets its weight to 1"], ans: 1, exp: "OIS divides by total episodes N, dragging the estimate toward 0; WIS divides by Σρ." },
+  { q: "Why is Dynamic Programming unsuitable for estimating V(s) in real-world autonomous driving?", opts: ["DP is too slow on 2-state MDPs", "DP requires an exact transition model P and suffers from the curse of dimensionality", "DP cannot use γ < 1", "DP only works for episodic tasks"], ans: 1, exp: "Real-world traffic dynamics are unknown and state spaces are continuous/massive." },
+  { q: "What is the primary role of recursion in Q_π(s,a)?", opts: ["Avoids using discount factor γ", "Decomposes infinite-horizon return into immediate reward + discounted next-step value", "Eliminates exploration", "Converts MDP into a Bandit"], ans: 1, exp: "Bellman recursion enables DP and TD bootstrapping without unrolling infinite trajectories." }
+];
+
+// ================= STATE & RENDERING =================
+let currentTab = 'overview';
+let currentFilter = 'ALL';
+let allHidden = false;
+let mastered = JSON.parse(localStorage.getItem('drl512_mastered') || '{}');
+let quizState = {};
+
+function renderQuestions() {
+  const container = document.getElementById('questionsContainer');
+  const filtered = QUESTIONS.filter(item => {
+    if (currentFilter === 'ALL') return true;
+    if (currentFilter === 'NUM') return item.num;
+    return item.group === currentFilter;
+  });
+
+  container.innerHTML = filtered.map(item => {
+    const isMastered = !!mastered[item.id];
+    const gCls = item.group.toLowerCase();
+    return `
+      <article class="qa-card ${allHidden ? 'collapsed' : ''} ${isMastered ? 'mastered' : ''}" data-qid="${item.id}" data-search="${(item.id + ' ' + item.title + ' ' + item.prompt + ' ' + item.answer).replace(/<[^>]+>/g,' ').toLowerCase()}">
+        <div class="qa-head" onclick="toggleQA('${item.id}')">
+          <div style="flex:1;min-width:0;">
+            <div class="qa-meta">
+              <span class="tag ${gCls}">${item.id}</span>
+              <span class="tag">${item.marks}</span>
+              ${item.num ? '<span class="tag num">Numerical</span>' : '<span class="tag">Conceptual</span>'}
+              ${isMastered ? '<span class="tag" style="background:var(--success-soft);color:var(--success);">✓ Mastered</span>' : ''}
+            </div>
+            <p class="qa-q">${item.title}</p>
+          </div>
+          <span class="qa-toggle">${allHidden ? 'Show ▾' : 'Hide ▴'}</span>
+        </div>
+        <div class="qa-body">
+          <p style="font-size:14px;color:var(--text-muted);margin:12px 0 10px;padding:10px 12px;background:var(--surface-2);border-radius:8px;"><strong>Question:</strong> ${item.prompt}</p>
+          <div class="qa-ans">${item.answer}</div>
+          <label class="master-check">
+            <input type="checkbox" ${isMastered ? 'checked' : ''} onchange="toggleMastered('${item.id}', this.checked)" />
+            Mark ${item.id} as mastered
+          </label>
+        </div>
+      </article>`;
+  }).join('');
+  updateProgress();
+}
+
+function toggleQA(id) {
+  const card = document.querySelector(`.qa-card[data-qid="${id}"]`);
+  if (!card) return;
+  card.classList.toggle('collapsed');
+  card.querySelector('.qa-toggle').textContent = card.classList.contains('collapsed') ? 'Show ▾' : 'Hide ▴';
+}
+
+function toggleMastered(id, checked) {
+  if (checked) mastered[id] = true; else delete mastered[id];
+  localStorage.setItem('drl512_mastered', JSON.stringify(mastered));
+  renderQuestions();
+}
+
+function updateProgress() {
+  const count = Object.keys(mastered).length;
+  const pct = Math.round((count / QUESTIONS.length) * 100);
+  document.getElementById('sidebarProgressTxt').textContent = `${count} / ${QUESTIONS.length}`;
+  document.getElementById('sidebarProgressBar').style.width = `${pct}%`;
+  document.getElementById('heroProgress').textContent = `${pct}%`;
+}
+
+function renderQuiz() {
+  document.getElementById('quizContainer').innerHTML = QUIZ.map((item, idx) => {
+    const picked = quizState[idx];
+    return `
+      <div class="quiz-q" data-search="${(item.q + ' ' + item.opts.join(' ') + ' ' + item.exp).toLowerCase()}">
+        <div style="font-weight:700;margin-bottom:10px;">${idx + 1}. ${item.q}</div>
+        ${item.opts.map((opt, oi) => {
+          let cls = 'quiz-opt';
+          if (picked !== undefined) {
+            if (oi === item.ans) cls += ' correct';
+            else if (oi === picked) cls += ' wrong';
+          }
+          return `<button class="${cls}" ${picked !== undefined ? 'disabled' : ''} onclick="answerQuiz(${idx}, ${oi})"><strong>${String.fromCharCode(65+oi)}.</strong><span>${opt}</span></button>`;
+        }).join('')}
+        <div class="quiz-exp ${picked !== undefined ? 'show' : ''}">
+          <strong>${picked === item.ans ? '✅ Correct!' : '❌ Not quite.'}</strong> ${item.exp}
+        </div>
+      </div>`;
+  }).join('');
+  const answered = Object.keys(quizState).length;
+  const correct = Object.entries(quizState).filter(([k, v]) => QUIZ[k].ans === v).length;
+  document.getElementById('quizScore').textContent = correct;
+  document.getElementById('quizAnswered').textContent = answered;
+}
+function answerQuiz(qIdx, optIdx) { quizState[qIdx] = optIdx; renderQuiz(); }
+
+// ================= NAVIGATION & SEARCH =================
+function switchTab(tab, scrollTop = true) {
+  currentTab = tab;
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  const target = document.getElementById('sec-' + tab);
+  if (target) target.classList.add('active');
+  document.querySelectorAll('[data-tab]').forEach(el => {
+    const isMatch = el.getAttribute('data-tab') === tab ||
+      (el.classList.contains('bottom-btn') && el.getAttribute('data-tab') === 'm1' && ['m1','m2','m3','m4','m5'].includes(tab));
+    el.classList.toggle('active', isMatch);
+  });
+  const activePill = document.querySelector(`.pill[data-tab="${tab}"]`);
+  if (activePill) activePill.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+  closeSidebar();
+  if (scrollTop) window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+const sidebar = document.getElementById('sidebar');
+const backdrop = document.getElementById('backdrop');
+function closeSidebar() { sidebar.classList.remove('open'); backdrop.classList.remove('show'); }
+document.getElementById('menuBtn').addEventListener('click', () => { sidebar.classList.toggle('open'); backdrop.classList.toggle('show'); });
+backdrop.addEventListener('click', closeSidebar);
+
+document.querySelectorAll('[data-tab]').forEach(btn => btn.addEventListener('click', () => { clearSearchFilter(); switchTab(btn.getAttribute('data-tab')); }));
+document.querySelectorAll('.toc-link').forEach(link => {
+  link.addEventListener('click', e => {
+    e.preventDefault(); clearSearchFilter();
+    switchTab(link.getAttribute('data-jump'), false);
+    setTimeout(() => { const el = document.querySelector(link.getAttribute('href')); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 50);
+  });
+});
+
+document.querySelectorAll('#qFilters [data-filter]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    currentFilter = btn.getAttribute('data-filter');
+    document.querySelectorAll('#qFilters [data-filter]').forEach(b => b.classList.remove('active-filter'));
+    btn.classList.add('active-filter');
+    renderQuestions();
+  });
+});
+document.getElementById('toggleAllBtn').addEventListener('click', function() {
+  allHidden = !allHidden;
+  this.textContent = allHidden ? '👁️ Show All Solutions' : '🙈 Self-Test Mode (Hide All)';
+  renderQuestions();
+});
+document.getElementById('resetQuizBtn').addEventListener('click', () => { quizState = {}; renderQuiz(); });
+
+// Search
+const searchInput = document.getElementById('searchInput');
+const clearSearchBtn = document.getElementById('clearSearch');
+const searchBanner = document.getElementById('searchBanner');
+function runSearch(q) {
+  const term = q.trim().toLowerCase();
+  clearSearchBtn.style.display = term ? 'block' : 'none';
+  if (!term) { clearSearchFilter(); return; }
+  document.querySelectorAll('.section').forEach(s => s.classList.add('active'));
+  let matches = 0;
+  document.querySelectorAll('.section .card, .qa-card, .quiz-q').forEach(el => {
+    const hit = (el.getAttribute('data-search') || el.textContent).toLowerCase().includes(term);
+    el.style.display = hit ? '' : 'none';
+    if (hit) { matches++; if (el.classList.contains('qa-card')) el.classList.remove('collapsed'); }
+  });
+  document.querySelector('.hero').style.display = 'none';
+  searchBanner.classList.add('show');
+  document.getElementById('searchCount').textContent = `Search "${q.trim()}": ${matches} match(es) across all modules & PYQs`;
+}
+function clearSearchFilter() {
+  if (!searchInput.value && !searchBanner.classList.contains('show')) return;
+  searchInput.value = ''; clearSearchBtn.style.display = 'none'; searchBanner.classList.remove('show');
+  document.querySelector('.hero').style.display = '';
+  document.querySelectorAll('.section .card, .qa-card, .quiz-q').forEach(el => el.style.display = '');
+  switchTab(currentTab, false);
+}
+searchInput.addEventListener('input', e => runSearch(e.target.value));
+clearSearchBtn.addEventListener('click', clearSearchFilter);
+document.getElementById('resetSearchBtn').addEventListener('click', clearSearchFilter);
+
+// Theme
+const themeBtn = document.getElementById('themeBtn');
+function setTheme(t) {
+  document.documentElement.setAttribute('data-theme', t);
+  localStorage.setItem('drl512_theme', t);
+  themeBtn.textContent = t === 'dark' ? '☀️' : '🌙';
+}
+setTheme(localStorage.getItem('drl512_theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+themeBtn.addEventListener('click', () => setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
+
+// ================= 4 LIVE CALCULATORS =================
+function updateCalcs() {
+  // 1. Bandit UCB & c*
+  const q1 = +document.getElementById('c1q1').value || 0, n1 = Math.max(1, +document.getElementById('c1n1').value || 1);
+  const q2 = +document.getElementById('c1q2').value || 0, n2 = Math.max(1, +document.getElementById('c1n2').value || 1);
+  const t = Math.max(2, +document.getElementById('c1t').value || 2), c = +document.getElementById('c1c').value || 0;
+  const eps = +document.getElementById('c1e').value || 0, k = Math.max(2, +document.getElementById('c1k').value || 2);
+  const b1 = Math.sqrt(Math.log(t) / n1), b2 = Math.sqrt(Math.log(t) / n2);
+  const u1 = q1 + c * b1, u2 = q2 + c * b2;
+  const cStar = Math.abs(b2 - b1) > 1e-9 ? (q1 - q2) / (b2 - b1) : NaN;
+  const pG = (1 - eps) + eps / k, pNG = eps / k;
+  document.getElementById('c1Out').innerHTML =
+    `UCB₁ = ${u1.toFixed(4)} | UCB₂ = ${u2.toFixed(4)} → <strong>${u1 >= u2 ? 'Arm 1' : 'Arm 2'}</strong><br/>` +
+    `Critical c* = <strong>${isNaN(cStar) ? 'N/A' : cStar.toFixed(4)}</strong><br/>` +
+    `ε-Greedy: P(greedy)=<strong>${pG.toFixed(4)}</strong>, P(other)=<strong>${pNG.toFixed(4)}</strong>`;
+
+  // 2. Returns
+  const rs = document.getElementById('c2r').value.split(',').map(s => parseFloat(s.trim())).filter(x => !isNaN(x));
+  const g = +document.getElementById('c2g').value || 0;
+  const gs = new Array(rs.length + 1).fill(0);
+  for (let i = rs.length - 1; i >= 0; i--) gs[i] = rs[i] + g * gs[i + 1];
+  const r1 = +document.getElementById('c2r1').value || 0, rc = +document.getElementById('c2rc').value || 0, gh = Math.min(0.999, +document.getElementById('c2gh').value || 0);
+  const g1Inf = rc / (1 - gh), g0Inf = r1 + gh * g1Inf;
+  document.getElementById('c2Out').innerHTML =
+    `Episodic: ${gs.map((v, i) => `G${i}=${v.toFixed(3)}`).join(', ')}<br/>` +
+    `Hybrid Inf: G₁ = <strong>${g1Inf.toFixed(3)}</strong>, G₀ = <strong>${g0Inf.toFixed(3)}</strong>`;
+
+  // 3. Bellman & gamma
+  const p1 = +document.getElementById('c3p1').value || 0, p2 = 1 - p1;
+  const br1 = +document.getElementById('c3r1').value || 0, bv1 = +document.getElementById('c3v1').value || 0;
+  const br2 = +document.getElementById('c3r2').value || 0, bv2 = +document.getElementById('c3v2').value || 0;
+  const [gA, gB] = document.getElementById('c3g').value.split(',').map(Number);
+  const qA = p1 * (br1 + (gA || 0) * bv1) + p2 * (br2 + (gA || 0) * bv2);
+  const qB = p1 * (br1 + (gB || 0) * bv1) + p2 * (br2 + (gB || 0) * bv2);
+  document.getElementById('c3Out').innerHTML =
+    `At γ₁=${gA || 0}: Q = <strong>${qA.toFixed(4)}</strong><br/>` +
+    `At γ₂=${gB || 0}: Q = <strong>${qB.toFixed(4)}</strong> (Δ = ${(qB - qA).toFixed(4)})`;
+
+  // 4. Off-Policy IS
+  const ig1 = +document.getElementById('c4g1').value || 0, iw1 = +document.getElementById('c4w1').value || 0;
+  const ig2 = +document.getElementById('c4g2').value || 0, iw2 = +document.getElementById('c4w2').value || 0;
+  const sumWG = iw1 * ig1 + iw2 * ig2, sumW = iw1 + iw2, sumW2 = iw1 * iw1 + iw2 * iw2;
+  const ois = sumWG / 2, wis = sumW > 0 ? sumWG / sumW : 0, neff = sumW2 > 0 ? (sumW * sumW) / sumW2 : 0;
+  document.getElementById('c4Out').innerHTML =
+    `OIS = <strong>${ois.toFixed(4)}</strong> | WIS = <strong>${wis.toFixed(4)}</strong><br/>` +
+    `Effective Sample Size N_eff = <strong>${neff.toFixed(3)}</strong> / 2`;
+}
+function presetIS(n) {
+  if (n === 1) { c4g1.value = 6.5; c4w1.value = 2.1; c4g2.value = 1.0; c4w2.value = 0.6; }
+  else { c4g1.value = 6.4; c4w1.value = 2.4; c4g2.value = 2.0; c4w2.value = 0.0; }
+  updateCalcs();
+}
+document.querySelectorAll('#sec-formulas input').forEach(inp => inp.addEventListener('input', updateCalcs));
+
+// Init
+renderQuestions();
+renderQuiz();
+updateCalcs();
+</script>
+</body>
+</html>
